@@ -11,6 +11,9 @@ const key = z.string().regex(/^[a-zA-Z][\w-]{0,30}$/).refine(k => k !== 'constru
 const params = z.record(key, z.number().min(0).max(1)).refine(v => Object.keys(v).length <= 32)
 const unit = z.number().min(0).max(1)
 
+// Keep the original text rules unchanged for legacy LF1 fields.
+export const NoteSchema = text(120).refine(s => !/[\u007f-\u009f]/.test(s))
+
 export const StrokeSchema = z.strictObject({
   x: unit, y: unit, r: unit, color: uint(7), pigment: unit, t: uint(65535),
 })
@@ -24,7 +27,7 @@ export const RecipeSchema = z.strictObject({
   strokes: z.array(StrokeSchema).max(MAX_STROKES),
   lineage: z.strictObject({
     parents: z.array(text(32)).max(2), author: text(32).optional(), remixOf: text(32).optional(),
-    name: text(48).optional(), credits: z.array(credit).max(24).optional(),
+    name: text(48).optional(), credits: z.array(credit).max(24).optional(), note: NoteSchema.optional(),
   }),
 }).superRefine((r, ctx) => {
   if (r.strokes.some(s => s.color >= r.palette.length))

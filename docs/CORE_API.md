@@ -1,6 +1,6 @@
-# LiveFlora 共享接口 · core-v1
+# LiveFlora 共享接口 · core-v1 与 Phase 2 扩展
 
-所有包都从包名导入，工作区内直接消费 TypeScript 源码。每个主题只实现自身插件和编辑体验。配方在 [RECIPE_SPEC.md](RECIPE_SPEC.md) 中单独冻结。完整接线可读 [示例入口](../apps/theme-sandbox/src/example.tsx)、[插件生命周期](../apps/theme-sandbox/src/plugin.ts) 和 [图形生成](../apps/theme-sandbox/src/art.ts)。
+所有包都从包名导入，工作区内直接消费 TypeScript 源码。每个主题只实现自身插件和编辑体验。配方与场景格式见 [RECIPE_SPEC.md](RECIPE_SPEC.md)。既有单株接线可读 [示例入口](../apps/theme-sandbox/src/example.tsx)、[插件生命周期](../apps/theme-sandbox/src/plugin.ts) 和 [图形生成](../apps/theme-sandbox/src/art.ts)。
 
 ## @liveflora/core-rng
 
@@ -25,6 +25,7 @@ fork 总是从初始种子派生。在循环外保留流对象。拓扑只读规
 ## @liveflora/core-recipe
 
 - 类型有 `RecipeV1`、`Theme`、`Group`、`Stroke`、`Lineage`、`HybridRules`、`RecipeEdits`。常量有 `THEMES`、`GROUPS`、`MAX_STROKES`、`MAX_JSON`、`MAX_BINARY`。
+- `RecipeV1.lineage.note?:string` 为作品短描述。`NoteSchema` 接受 1–120 个合法 Unicode 码点，禁止控制字符。没有描述时省略字段，旧二进制、LF1 及作品 ID 保持不变。
 - `RecipeSchema` 和 `StrokeSchema` 提供 Zod 的 parse、safeParse。`migrate(unknown):RecipeV1` 是版本入口。`quantize(n,max=255)` 处理单值。`canonical(recipe)` 校验、排序、量化并检查 JSON 大小，生成新对象。
 - `packRecipe(recipe):Uint8Array`、`unpackRecipe(bytes):RecipeV1` 处理紧凑布局。异常输入会抛出错误。面向用户的导入使用 core-share。
 - `recipeId(recipe):string` 计算作品 ID。`attribution(lineage):string` 生成可读的署名链。
@@ -52,6 +53,10 @@ const instance = variant(child, 4)
 | 导出 | 合约 |
 |---|---|
 | `encodeRecipe(r)`、`decodeRecipe(text)`、`DecodeResult` | 编码得到 LF1 字符串，失败抛错。解码接受口令、完整链接或 hash，返回带 ok 判别字段的结果 |
+| `encodeScene(scene:SceneV1):string`、`decodeScene(input:string):DecodeSceneResult` | 编码得到 LS1，失败抛中文错误。解码接受口令、链接或 hash，返回 `{ok:true,scene}` 或 `{ok:false,error}` |
+| `sceneLink(scene:SceneV1,origin?:string):string` | 生成题材路径下带 `#s=` 的链接，origin 默认取当前页面。大集合可能超出扫码和链接容量 |
+| `decodeAny(input:string):DecodeAnyResult` | 成功时用 `type` 区分 `{ok:true,type:'recipe',recipe}` 和 `{ok:true,type:'scene',scene}`，失败返回 `{ok:false,error}` |
+| `SceneV1`、`SceneKind`、`SceneInstance`、`SCENE_LIMITS`、`MAX_SCENE_CODE`、`MAX_SCENE_BYTES` | 各用途的题材、最小和最大数量，口令字符上限和解压字节上限。见 [LS1 规范](RECIPE_SPEC.md#ls1-场景与集合) |
 | `crc8(bytes)`、`MAX_CODE`、`MAX_QR_BYTES` | 校验函数、口令字符上限、链接字节上限 |
 | `shareLink(r,origin?)`、`readHash(hash?)`、`writeHash(r)` | 构造同源题材 URL，取出 r 参数或 null，用 replaceState 更新当前 hash |
 | `qrCanvas(link,size=480)` | 异步生成 HTMLCanvasElement，单位为像素 |
@@ -68,6 +73,24 @@ const png = await shareCard(engine.snapshot(), r, shareLink(r))
 ```
 
 二维码与识别库按需加载。使用同一个作品快照构图和生成链接。错误口令、无效图片与不支持的品类应保留原画面并给出可读提示。
+
+场景的 `recipes` 是配方字典，`instances` 的数组顺序就是摆放顺序。每项使用从 0 开始的 `recipe` 索引、[0,1] 内的 x、y、size，允许 `variant?:number|null` 和 `note?:string`。种子为 uint32，0 与 null 分别保留。字典按规范字节去重并自动重映射引用。支持 flora 的 garden、coral 的 reef 和 potion 的 library、greenhouse。图鉴或温室没有位置时可用 `{x:0,y:0,size:1}`，实例 note 可为空串。场景可另带 `note`、`time`、`lamp`。应用在整包解码和自身品类校验通过后再更新状态。
+
+```ts
+import {decodeAny, sceneLink, type SceneV1} from '@liveflora/core-share'
+const garden: SceneV1 = {
+  v: 1, kind: 'garden', theme: 'flora', time: .75, lamp: .4, note: '月下花圃',
+  recipes: [r], instances: [
+    {recipe: 0, x: .3, y: .7, size: 1, variant: null},
+    {recipe: 0, x: .6, y: .5, size: .8, variant: 0, note: '第二株'},
+  ],
+}
+const restored = decodeAny(sceneLink(garden))
+if (restored.ok && restored.type === 'scene') {
+  const {recipes, instances} = restored.scene
+  const second = recipes[instances[1].recipe]
+}
+```
 
 ## @liveflora/core-engine
 
@@ -116,16 +139,30 @@ async function mount<T>(canvas: HTMLCanvasElement, plugin: ThemePlugin<T>, r: Re
 ## @liveflora/core-audio
 
 - `AudioEngine` 初始 state 为 locked。configure(recipe,map?) 设置音色和子流。unlock(event) 只接受可信激活事件，异步返回布尔值。setVolume(0..1)、setMuted(boolean)、emit(event,intensity?)、ambient(glow)、destroy() 控制播放和释放。
-- `AudioParams`、`AudioEventMap`、`SoundRecipe`、`Voice`、`NoiseColor`、`Envelope` 是公开类型。`defaultAudioMap` 覆盖 drip、brush、wind、bubble、bloom、night。自定义映射可为声音配方或读取参数和强度的函数。
+- `AudioParams`、`AudioEventMap`、`SoundRecipe`、`Voice`、`NoiseColor`、`Envelope` 是公开类型。`defaultAudioMap` 覆盖 drip、brush、wind、bubble、bloom、night、hum。自定义映射可为声音配方或读取参数和强度的函数。`{voice:'hum',pitch:380,vibratoRate:5.3,vibratoDepth:6,duration:1.5}` 会播放一次带颤音的哼鸣。
 - `noiseSamples(kind,length,seed)` 返回白、粉或棕噪声 Float32Array。`sweep(ctx,type,from,to,duration,q?)` 建立扫频滤波器。`adsr(param,time,peak,envelope)` 返回包络终点，包络含 attack、decay、sustain、hold、release。频率用 Hz，时间用秒。
-- `modal(ctx,out,pitch,gain,duration?)` 合成五个衰减谐振模态。`playVoice(ctx,out,sound,seed)` 合成 bubble、drip、wind、brush、modal 或 night。`ambientParams(glow,params?)` 返回 gain、cutoff、modulation，供宿主更新环境底噪。
+- `modal(ctx,out,pitch,gain,duration?)` 合成五个衰减谐振模态。`playVoice(ctx,out,sound,seed)` 合成 bubble、drip、wind、brush、modal、night 或 hum。`ambientParams(glow,params?)` 返回 gain、cutoff、modulation，供宿主更新环境底噪。
+
+### AudioEngine 总线与持续声部
+
+事件和持续声都经 master → 低通 → analyser → destination。以下方法均返回 void。配置按字段合并，可在 unlock 前后设置。解锁前的 start 只登记播放意图，stop 可取消。重复 start 更新同一声部，set 单独调用不会启动播放。stop 平滑淡出，`await audio.destroy()` 关闭上下文并释放节点。
+
+| 接口 | 选项及默认值 |
+|---|---|
+| `setBusLowpass(options:BusLowpassOptions)` | `{frequency?:number,q?:number,enabled?:boolean}`。frequency 默认为采样率一半，限制在 20 Hz 至该上限。q 默认 0.707，范围 0–30。enabled 默认 true，关闭时回到最高截止频率，重新开启恢复配置 |
+| `startAmbient(options?:AmbientOptions)`、`setAmbient(options:AmbientOptions)`、`stopAmbient()` | `{color?:NoiseColor,gain?:number,cutoff?:number}`。默认 brown、0.045、1200 Hz。支持 white、pink、brown，切换颜色会替换循环源 |
+| `startHum(options?:HumOptions)`、`setHum(options:HumOptions)`、`stopHum()` | `{pitch?:number,gain?:number,vibratoRate?:number,vibratoDepth?:number}`。默认 380 Hz、0.045、5.3 Hz、6 Hz。颤音深度是频偏，两个持续声部的 gain 均限制在 [0,1] |
+| `readonly analyser:AnalyserNode \| undefined` | 解锁后可用 `getFloatTimeDomainData` 读取总线波形，解锁前和销毁后为 undefined |
 
 ```ts
 import {AudioEngine, defaultAudioMap} from '@liveflora/core-audio'
 const audio = new AudioEngine()
 audio.configure(r, {...defaultAudioMap, tap: p => ({voice: 'drip', pitch: 300 + 380 * (p.pitch ?? .5)})})
+audio.setBusLowpass({frequency: 1150, q: .25})
 canvas.addEventListener('pointerup', async event => {
-  if (await audio.unlock(event)) audio.emit('tap', .8)
+  if (!await audio.unlock(event)) return
+  audio.startAmbient({color: 'brown', ...audio.ambient(.4)})
+  audio.emit('tap', .8)
 })
 ```
 

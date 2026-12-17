@@ -7,6 +7,26 @@ const a:RecipeV1={v:1,theme:'flora',species:'牡丹',seed:4294967295,topology:{h
   strokes:[{x:1,y:.25,t:65535,r:.23,pigment:.9,color:1}],lineage:{parents:[],name:'月下',author:'甲'}}
 const b:RecipeV1={...a,strokes:[],seed:2,topology:{height:.8,shape:.2},palette:['#112233'],lineage:{parents:[],author:'乙'}}
 
+it('reads and reproduces the pre-Phase 2 core-v1 binary without a note',()=>{
+  const bytes=Buffer.from('0100ffffffff0600e789a1e4b8b902060068656967687429050073686170656601040073697a65ff01040077696e640001040074696d65ff010400746f6e65c402a1f09cff993301ff03143be6ffff2d007b22706172656e7473223a5b5d2c22617574686f72223a22e794b2222c226e616d65223a22e69c88e4b88b227d','hex')
+  const restored=unpackRecipe(bytes)
+  expect(restored).toEqual(canonical(a))
+  expect(restored.lineage).not.toHaveProperty('note')
+  expect(recipeId(restored)).toBe('00l0h8l')
+  expect(packRecipe(a)).toEqual(new Uint8Array(bytes))
+  expect(packRecipe({...a,lineage:{...a.lineage,note:undefined}})).toEqual(new Uint8Array(bytes))
+})
+it('round-trips a Unicode lineage note up to 120 code points',()=>{
+  const r={...a,lineage:{...a.lineage,note:'月🌱'.repeat(60)}}
+  expect(unpackRecipe(packRecipe(r))).toEqual(canonical(r))
+  expect(recipeId(r)).not.toBe(recipeId(a))
+})
+it('rejects empty, malformed, control and overlong lineage notes',()=>{
+  for(const note of ['', 'a'.repeat(121), '🌱'.repeat(121), String.fromCharCode(0xd800), String.fromCharCode(0xdfff),
+    'a\nb', '\0', '\u007f', '\u009f', null, 5])
+    expect(()=>migrate({...a,lineage:{...a.lineage,note}}), JSON.stringify(note)).toThrow()
+})
+
 it('packs x/y at 10 bits, RGB indexes, uint32 and full UTF-8',()=>{
   const expected=canonical(a),r=unpackRecipe(packRecipe(a))
   expect(r).toEqual(expected)
