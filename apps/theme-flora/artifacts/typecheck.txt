@@ -1,0 +1,6 @@
+﻿> pnpm --filter theme-flora typecheck
+
+> @liveflora/theme-flora@1.0.0 typecheck D:\AI\liveflora-ugc-wt\flora\apps\theme-flora
+> tsc -p tsconfig.json
+
+exit=0

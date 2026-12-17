@@ -1,0 +1,175 @@
+﻿> git rev-parse HEAD
+764dff4da65793a1f4a51b8f7dd8e06d177dd20f
+exit=0
+> git rev-parse core-v1^{}
+764dff4da65793a1f4a51b8f7dd8e06d177dd20f
+exit=0
+> git add -- apps/theme-flora docs/STATUS_theme1.md docs/CORE_REQUESTS_theme1.md (previous attempt)
+fatal: Unable to create 'D:/AI/liveflora-ugc/.git/worktrees/flora/index.lock': Permission denied
+exit=128
+> git diff --stat core-v1..HEAD
+exit=0
+> git diff --stat core-v1
+ apps/theme-flora/index.html   | 2 +-
+ apps/theme-flora/src/main.tsx | 7 +++++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+exit=0
+> git diff --check
+exit=0
+> git status --short --untracked-files=all
+ M apps/theme-flora/index.html
+ M apps/theme-flora/src/main.tsx
+?? apps/theme-flora/artifacts/accept.txt
+?? apps/theme-flora/artifacts/acceptance.json
+?? apps/theme-flora/artifacts/build.txt
+?? apps/theme-flora/artifacts/cross.png
+?? apps/theme-flora/artifacts/dawn.png
+?? apps/theme-flora/artifacts/day.png
+?? apps/theme-flora/artifacts/dusk.png
+?? apps/theme-flora/artifacts/editor.png
+?? apps/theme-flora/artifacts/fps.json
+?? apps/theme-flora/artifacts/garden-night.png
+?? apps/theme-flora/artifacts/garden.json
+?? apps/theme-flora/artifacts/garden.png
+?? apps/theme-flora/artifacts/git.txt
+?? apps/theme-flora/artifacts/hybrid.png
+?? apps/theme-flora/artifacts/lotus-original.png
+?? apps/theme-flora/artifacts/lotus.png
+?? apps/theme-flora/artifacts/mobile-drawer.png
+?? apps/theme-flora/artifacts/mobile.png
+?? apps/theme-flora/artifacts/night.png
+?? apps/theme-flora/artifacts/painted.png
+?? apps/theme-flora/artifacts/planted.png
+?? apps/theme-flora/artifacts/quick.json
+?? apps/theme-flora/artifacts/quick.txt
+?? apps/theme-flora/artifacts/remix.png
+?? apps/theme-flora/artifacts/restored.png
+?? apps/theme-flora/artifacts/share-card.png
+?? apps/theme-flora/artifacts/share.png
+?? apps/theme-flora/artifacts/size.json
+?? apps/theme-flora/artifacts/size.txt
+?? apps/theme-flora/artifacts/tests.txt
+?? apps/theme-flora/artifacts/typecheck.txt
+?? apps/theme-flora/artifacts/wet-edge.png
+?? apps/theme-flora/scripts/accept.mjs
+?? apps/theme-flora/scripts/quick.mjs
+?? apps/theme-flora/scripts/size.ts
+?? apps/theme-flora/src/App.tsx
+?? apps/theme-flora/src/Controls.tsx
+?? apps/theme-flora/src/Dialogs.tsx
+?? apps/theme-flora/src/__snapshots__/recipe.test.ts.snap
+?? apps/theme-flora/src/landscape.ts
+?? apps/theme-flora/src/painting.ts
+?? apps/theme-flora/src/plugin.ts
+?? apps/theme-flora/src/recipe.test.ts
+?? apps/theme-flora/src/recipe.ts
+?? apps/theme-flora/src/scene.ts
+?? apps/theme-flora/src/stage.ts
+?? apps/theme-flora/src/store.ts
+?? apps/theme-flora/src/style.css
+?? apps/theme-flora/src/wash.ts
+?? docs/CORE_REQUESTS_theme1.md
+?? docs/STATUS_theme1.md
+exit=0
+Allowed path test: 53 entries, 0 outside apps/theme-flora/** and docs/{STATUS,CORE_REQUESTS}_theme1.md
+> git diff --stat --no-index -- /dev/null <untracked-file> (one call per file except this report; exit=1 means different)
+ /dev/null => apps/theme-flora/artifacts/accept.txt | 80 ++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ .../theme-flora/artifacts/acceptance.json          | 159 +++++++++++++++++++++
+ 1 file changed, 159 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/build.txt | 800 ++++++++++++++++++++++
+ 1 file changed, 800 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/cross.png | Bin 0 -> 495995 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/dawn.png | Bin 0 -> 1420004 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/day.png | Bin 0 -> 1501423 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/dusk.png | Bin 0 -> 1425573 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/editor.png | Bin 0 -> 1529481 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/fps.json | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ .../theme-flora/artifacts/garden-night.png            | Bin 0 -> 1475991 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ .../null => apps/theme-flora/artifacts/garden.json | 127 +++++++++++++++++++++
+ 1 file changed, 127 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/garden.png | Bin 0 -> 1750703 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/hybrid.png | Bin 0 -> 536986 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ .../theme-flora/artifacts/lotus-original.png          | Bin 0 -> 1463523 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/lotus.png | Bin 0 -> 1444881 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ .../theme-flora/artifacts/mobile-drawer.png            | Bin 0 -> 219782 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/mobile.png | Bin 0 -> 1212416 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/night.png | Bin 0 -> 1222281 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/painted.png | Bin 0 -> 1500862 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/planted.png | Bin 0 -> 1444638 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/quick.json | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/quick.txt | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/remix.png | Bin 0 -> 1500052 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/restored.png | Bin 0 -> 1501790 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ .../null => apps/theme-flora/artifacts/share-card.png | Bin 0 -> 2941012 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/share.png | Bin 0 -> 512375 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/artifacts/size.json | 107 ++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/size.txt | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/tests.txt | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/typecheck.txt | 6 ++++++
+ 1 file changed, 6 insertions(+)
+ /dev/null => apps/theme-flora/artifacts/wet-edge.png | Bin 0 -> 1502200 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ /dev/null => apps/theme-flora/scripts/accept.mjs | 280 +++++++++++++++++++++++
+ 1 file changed, 280 insertions(+)
+ /dev/null => apps/theme-flora/scripts/quick.mjs | 61 +++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ /dev/null => apps/theme-flora/scripts/size.ts | 34 +++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ /dev/null => apps/theme-flora/src/App.tsx | 133 ++++++++++++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
+ /dev/null => apps/theme-flora/src/Controls.tsx | 194 +++++++++++++++++++++++++
+ 1 file changed, 194 insertions(+)
+ /dev/null => apps/theme-flora/src/Dialogs.tsx | 71 +++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ .../src/__snapshots__/recipe.test.ts.snap          | 46 ++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ /dev/null => apps/theme-flora/src/landscape.ts | 185 +++++++++++++++++++++++++
+ 1 file changed, 185 insertions(+)
+ /dev/null => apps/theme-flora/src/painting.ts | 285 ++++++++++++++++++++++++++
+ 1 file changed, 285 insertions(+)
+ /dev/null => apps/theme-flora/src/plugin.ts | 109 ++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+ /dev/null => apps/theme-flora/src/recipe.test.ts | 53 ++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ /dev/null => apps/theme-flora/src/recipe.ts | 88 +++++++++++++++++++++++++++++
+ 1 file changed, 88 insertions(+)
+ /dev/null => apps/theme-flora/src/scene.ts | 38 ++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ /dev/null => apps/theme-flora/src/stage.ts | 253 +++++++++++++++++++++++++++++
+ 1 file changed, 253 insertions(+)
+ /dev/null => apps/theme-flora/src/store.ts | 133 +++++++++++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
+ /dev/null => apps/theme-flora/src/style.css | 209 ++++++++++++++++++++++++++++
+ 1 file changed, 209 insertions(+)
+ /dev/null => apps/theme-flora/src/wash.ts | 51 +++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ /dev/null => docs/CORE_REQUESTS_theme1.md | 3 +++
+ 1 file changed, 3 insertions(+)
+ /dev/null => docs/STATUS_theme1.md | 85 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)

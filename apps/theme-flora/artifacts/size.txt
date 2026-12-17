@@ -1,0 +1,23 @@
+﻿> node apps/theme-flora/scripts/size.ts
+{
+  size: { entryJsGzip: 260750, allJsGzip: 425544, totalGzip: 432914 },
+  recipes: [
+    {
+      kind: 'hydrangea',
+      seed: 3721,
+      strokes: 6,
+      jsonBytes: 1378,
+      packedBytes: 273,
+      codeChars: 369
+    },
+    {
+      kind: 'lotus',
+      seed: 3721,
+      strokes: 6,
+      jsonBytes: 1373,
+      packedBytes: 269,
+      codeChars: 371
+    }
+  ]
+}
+exit=0
