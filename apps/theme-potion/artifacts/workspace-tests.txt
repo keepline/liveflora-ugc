@@ -1,0 +1,12 @@
+﻿pnpm exec vitest run
+
+ RUN  v5.1.2 D:/AI/liveflora-ugc-wt/potion
+
+
+ Test Files  6 passed (6)
+      Tests  26 passed (26)
+   Start at  15:53:19
+   Duration  864ms (tests 66%, import 19%, transform 13%, worker 2%)
+
+
+exit=0

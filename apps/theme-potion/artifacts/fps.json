@@ -1,0 +1,19 @@
+{
+  "fps": 165,
+  "frames": 1651,
+  "seconds": 10.005,
+  "source": "Pixi ticker",
+  "backend": "webgl",
+  "instances": 20,
+  "variants": 20,
+  "machine": "Rayu-Working",
+  "os": "win32 10.0.26300",
+  "cpu": "Intel(R) Core(TM) Ultra 7 270K Plus",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "159.0.8154.60",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "test": "Desktop headless Chrome, night, no screenshots during sample"
+}

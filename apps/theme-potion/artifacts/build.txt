@@ -1,0 +1,964 @@
+﻿pnpm --filter theme-potion build
+
+> @liveflora/theme-potion@1.0.0 build D:\AI\liveflora-ugc-wt\potion\apps\theme-potion
+> vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 3073 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                     0.49 kB │ gzip:   0.35 kB
+dist/.vite/manifest.json                            5.10 kB │ gzip:   0.76 kB
+dist/assets/index-CBRP6HTp.css                     22.04 kB │ gzip:   6.61 kB
+dist/assets/webworkerAll-BeUMwofM.js                0.05 kB │ gzip:   0.06 kB
+dist/assets/getTextureBatchBindGroup-BYbb01cf.js    0.34 kB │ gzip:   0.26 kB
+dist/assets/CanvasPool-Bov3dLvO.js                  2.68 kB │ gzip:   1.17 kB
+dist/assets/getTexelRangeRects-ESBNFNsk.js         10.24 kB │ gzip:   2.70 kB
+dist/assets/init-rs9KfLot.js                       15.73 kB │ gzip:   4.85 kB
+dist/assets/browser-KVDvkFxm.js                    23.34 kB │ gzip:   8.79 kB
+dist/assets/browserAll-CJ0CNxRH.js                 43.51 kB │ gzip:  11.29 kB
+dist/assets/WebGPURenderer-CiIDZdDH.js             60.68 kB │ gzip:  17.31 kB
+dist/assets/RenderTargetSystem-CexrJ8KU.js         66.54 kB │ gzip:  18.59 kB
+dist/assets/WebGLRenderer-D9KSp6uK.js              75.90 kB │ gzip:  20.73 kB
+dist/assets/CanvasRenderer-DIVzo6uD.js             89.17 kB │ gzip:  27.97 kB
+dist/assets/jsQR-DFuL69al.js                      129.92 kB │ gzip:  47.48 kB
+dist/assets/tweakpane-BCGyHVzU.js                 147.67 kB │ gzip:  30.09 kB
+dist/assets/index-CQ2Db_wH.js                     909.23 kB │ gzip: 290.57 kB
+
+pnpm : [plugin builtin:vite-reporter] 
+所在位置 行:2 字符: 597
++ ...  Invoke-PotionCheck 'build' {pnpm --filter theme-potion build}; Invok ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/sonner@2.0.8_@types+react@1_eea9437760d81dd05037cda7e7c93314/node_modules/sonner/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/sonner@2.0.8_@types+react@1_eea9437760d81dd05037cda7e7c93314/node_modules/sonner/dist/index.mjs:1:1 ]
+   │
+ 1 │ 'use client';
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/vaul@1.1.2_@types+react-dom_cb014d46c54ddaaecf039834aaae3288/node_modules/vaul/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/vaul@1.1.2_@types+react-dom_cb014d46c54ddaaecf039834aaae3288/node_modules/vaul/dist/index.mjs:1:1 ]
+   │
+ 1 │ 'use client';
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-toggle@1.2._a936bf5f50ca20376e8a43426ff8f88a/node_modules/@radix-ui/react-toggle/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-toggle@1.2._a936bf5f50ca20376e8a43426ff8f88a/node_modules/@radix-ui/react-toggle/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-primitive@2_59bb2e899793479fc35697839df2d943/node_modules/@radix-ui/react-primitive/dist/index.mjs" may not be preserved when bundlin
+g.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-primitive@2_59bb2e899793479fc35697839df2d943/node_modules/@radix-ui/react-primitive/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/react-resizable-panels@4.27_a0a7969cffcbd8693acdcfc3198ff038/node_modules/react-resizable-panels/dist/react-resizable-panels.js" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/react-resizable-panels@4.27_a0a7969cffcbd8693acdcfc3198ff038/node_modules/react-resizable-panels/dist/react-resizable-panels.js:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-switch@1.4._5f38b49629ee84179746f22aecbc53cb/node_modules/@radix-ui/react-switch/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-switch@1.4._5f38b49629ee84179746f22aecbc53cb/node_modules/@radix-ui/react-switch/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-unmount-effect.mjs" may not be preserved wh
+en bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-unmount-effect.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs" may not be preserve
+d when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-motion-value-event.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-slider@1.7._a1dca37048fe8300dad89338b2dcd56c/node_modules/@radix-ui/react-slider/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-slider@1.7._a1dca37048fe8300dad89338b2dcd56c/node_modules/@radix-ui/react-slider/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence-data.mjs" may
+ not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence-data.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-spring.mjs" may not be preserved when bundl
+ing.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-spring.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/features-animation.mjs" may not be preserv
+ed when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/features-animation.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs" may not
+ be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/PresenceChild.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs" may not be preserv
+ed when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/MotionConfig/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs" may not 
+be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-follow-value.mjs" may not be preserved when
+ bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-follow-value.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-transform.mjs" may not be preserved when bu
+ndling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-transform.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-scroll.mjs" may not be preserved when bundl
+ing.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-scroll.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-force-update.mjs" may not be preserved when
+ bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-force-update.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-velocity.mjs" may not be preserved when bun
+dling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-velocity.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-in-view.mjs" may not be preserved when bund
+ling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-in-view.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/DeprecatedLayoutGroupContext.mjs" may not be 
+preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/DeprecatedLayoutGroupContext.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-animation-frame.mjs" may not be preserved w
+hen bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-animation-frame.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs" may not be preserved 
+when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-tabs@1.2.5__2cdac249b053c6e7555c13014df094ab/node_modules/@radix-ui/react-tabs/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-tabs@1.2.5__2cdac249b053c6e7555c13014df094ab/node_modules/@radix-ui/react-tabs/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs" may not 
+be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs" may not be preserv
+ed when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion-config.mjs" m
+ay not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion-config.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/features-max.mjs" may not be preserved whe
+n bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/features-max.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs" may not be p
+reserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/PopChild.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimateSharedLayout.mjs" may not be preser
+ved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimateSharedLayout.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/events/use-dom-event.mjs" may not be preserved when b
+undling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/events/use-dom-event.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs" may not be pres
+erved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-will-change/index.mjs" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-will-change/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/PresenceContext.mjs" may not be preserved whe
+n bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/PresenceContext.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animate.mjs" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animate.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-motion-value.mjs" may not be preserved when
+ bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-motion-value.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs" may not be pres
+erved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-cycle.mjs" may not be preserved when bundli
+ng.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-cycle.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/LayoutGroup/index.mjs" may not be preserve
+d when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/LayoutGroup/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-page-in-view.mjs" may not be preserved when
+ bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-page-in-view.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animated-state.mjs" may not be pr
+eserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animated-state.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-constant.mjs" may not be preserved when bun
+dling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-constant.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-direction@1_b86449e3eef56e01746f808285831977/node_modules/@radix-ui/react-direction/dist/index.mjs" may not be preserved when bundlin
+g.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-direction@1_b86449e3eef56e01746f808285831977/node_modules/@radix-ui/react-direction/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-computed.mjs" may not be preserved when bun
+dling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-computed.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animate-style.mjs" may not be pre
+served when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animate-style.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-inverted-scale.mjs" may not be preserved wh
+en bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-inverted-scale.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-is-mounted.mjs" may not be preserved when b
+undling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-is-mounted.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-time.mjs" may not be preserved when bundlin
+g.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-time.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/features-min.mjs" may not be preserved whe
+n bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/features-min.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animation.mjs" may not be preserv
+ed when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/animation/hooks/use-animation.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-motion-template.mjs" may not be preserved w
+hen bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-motion-template.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-instant-transition.mjs" may not be preserve
+d when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/utils/use-instant-transition.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/LazyMotion/index.mjs" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/LazyMotion/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-combine-values.mjs" may not be preserved wh
+en bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/value/use-combine-values.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/Reorder/Group.mjs" may not be preserved wh
+en bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/Reorder/Group.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/Reorder/Item.mjs" may not be preserved whe
+n bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/components/Reorder/Item.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/LazyContext.mjs" may not be preserved when bu
+ndling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/LazyContext.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/ReorderContext.mjs" may not be preserved when
+ bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/ReorderContext.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs" may not be 
+preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-presence@1._454f70505883df6620344e2e528ecd72/node_modules/@radix-ui/react-presence/dist/index.mjs" may not be preserved when bundling
+.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-presence@1._454f70505883df6620344e2e528ecd72/node_modules/@radix-ui/react-presence/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs" may not be preserved
+ when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs" may not be prese
+rved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs" may not be preserve
+d when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs" may not be prese
+rved when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs" may not be pre
+served when bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-collection@_97fd0f05f7d778ad5e09dea659b14cc6/node_modules/@radix-ui/react-collection/dist/index.mjs" may not be preserved when bundli
+ng.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-collection@_97fd0f05f7d778ad5e09dea659b14cc6/node_modules/@radix-ui/react-collection/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/use-render.mjs" may not be preserved when 
+bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/dom/use-render.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-dialog@1.3._20da98e24629b6adaf24dc3182cdb3b1/node_modules/@radix-ui/react-dialog/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-dialog@1.3._20da98e24629b6adaf24dc3182cdb3b1/node_modules/@radix-ui/react-dialog/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/html/use-props.mjs" may not be preserved when 
+bundling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/html/use-props.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/svg/use-props.mjs" may not be preserved when b
+undling.
+   ╭─[ ../../node_modules/.pnpm/framer-motion@12.43.0_react_9047f5317a0c5556d02359691baa21f8/node_modules/framer-motion/dist/es/render/svg/use-props.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-focus-guard_7e9c2a96cf4709a34b581edb109419a3/node_modules/@radix-ui/react-focus-guards/dist/index.mjs" may not be preserved when bund
+ling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-focus-guard_7e9c2a96cf4709a34b581edb109419a3/node_modules/@radix-ui/react-focus-guards/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-tooltip@1.5_53ae9b190a10dd541355e7cbbab779e7/node_modules/@radix-ui/react-tooltip/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-tooltip@1.5_53ae9b190a10dd541355e7cbbab779e7/node_modules/@radix-ui/react-tooltip/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-popover@1.4_d2ab707d290a6565af34653ee7b0371c/node_modules/@radix-ui/react-popover/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-popover@1.4_d2ab707d290a6565af34653ee7b0371c/node_modules/@radix-ui/react-popover/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-visually-hi_a8aa8d7a858ee6c0ed9b0677eee9a2a2/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs" may not be preserved when b
+undling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-visually-hi_a8aa8d7a858ee6c0ed9b0677eee9a2a2/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-portal@1.3._5078d772027fab5335fde9cbedf65f73/node_modules/@radix-ui/react-portal/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-portal@1.3._5078d772027fab5335fde9cbedf65f73/node_modules/@radix-ui/react-portal/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-focus-scope_93c73156c2ee7781f6af9fc8726380b6/node_modules/@radix-ui/react-focus-scope/dist/index.mjs" may not be preserved when bundl
+ing.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-focus-scope_93c73156c2ee7781f6af9fc8726380b6/node_modules/@radix-ui/react-focus-scope/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-dismissable_03b896277e92913f6ef04fab873f9d37/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs" may not be preserved when
+ bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-dismissable_03b896277e92913f6ef04fab873f9d37/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-roving-focu_be78b44cee1e508f762e9fbfd52e67a7/node_modules/@radix-ui/react-roving-focus/dist/index.mjs" may not be preserved when bund
+ling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-roving-focu_be78b44cee1e508f762e9fbfd52e67a7/node_modules/@radix-ui/react-roving-focus/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-popper@1.5._9a8f395b0d6ca9d31027b61331bdf0fc/node_modules/@radix-ui/react-popper/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-popper@1.5._9a8f395b0d6ca9d31027b61331bdf0fc/node_modules/@radix-ui/react-popper/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "../../node_modules/.pnpm/@radix-ui+react-arrow@1.1.2_44ffeb2c15261957c60789fff8119062/node_modules/@radix-ui/react-arrow/dist/index.mjs" may not be preserved when bundling.
+   ╭─[ ../../node_modules/.pnpm/@radix-ui+react-arrow@1.1.2_44ffeb2c15261957c60789fff8119062/node_modules/@radix-ui/react-arrow/dist/index.mjs:1:1 ]
+   │
+ 1 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 585ms
+
+exit=0

@@ -1,0 +1,7 @@
+﻿pnpm --filter theme-potion typecheck
+
+> @liveflora/theme-potion@1.0.0 typecheck D:\AI\liveflora-ugc-wt\potion\apps\theme-potion
+> tsc -p tsconfig.json
+
+
+exit=0

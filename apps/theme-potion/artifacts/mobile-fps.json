@@ -1,0 +1,8 @@
+{
+  "viewport": "390x844 DPR 2",
+  "fps": 165.1,
+  "frames": 1651,
+  "seconds": 10.003,
+  "source": "Pixi ticker",
+  "backend": "webgl"
+}
