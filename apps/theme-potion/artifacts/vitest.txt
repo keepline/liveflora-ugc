@@ -1,0 +1,19 @@
+﻿pnpm exec vitest run apps/theme-potion/src --reporter=verbose
+
+ RUN  v5.1.2 D:/AI/liveflora-ugc-wt/potion
+
+ ✓ apps/theme-potion/src/species.test.ts > locks 20 topology hashes and reconstructs LF1, independent of style, time and paint 28ms
+ ✓ apps/theme-potion/src/species.test.ts > checks paired upper eyes, proportions, smooth closure and harmony for 100 random seeds and their children 84ms
+stdout | apps/theme-potion/src/species.test.ts > restricts mutations to three outcomes at about 5% per child
+mutations per 1000: 50
+
+ ✓ apps/theme-potion/src/species.test.ts > restricts mutations to three outcomes at about 5% per child 342ms
+ ✓ apps/theme-potion/src/species.test.ts > preserves credits and notes, rejects invalid entries before accepting a collection 6ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:36:38
+   Duration  753ms (tests 81%, import 11%, transform 7%, worker 1%)
+
+
+exit=0

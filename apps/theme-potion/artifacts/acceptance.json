@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-17T07:33:10.760Z",
+  "machine": "Rayu-Working",
+  "os": "win32 10.0.26300",
+  "cpu": "Intel(R) Core(TM) Ultra 7 270K Plus",
+  "browser": "159.0.8154.60",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "images": [
+    "editor.png",
+    "night.png",
+    "glass.png",
+    "fluff.png",
+    "day.png",
+    "painted.png",
+    "scene.png",
+    "share.png",
+    "hybrid.png",
+    "album.png",
+    "garden-night.png",
+    "mobile.png",
+    "drawer.png",
+    "mobile-scene.png",
+    "gpu-night.png"
+  ],
+  "checks": [
+    "WebGL2, interaction, day/night cycle, Web Audio output, advanced pane and three materials",
+    "Reroll, local mutations, undo/redo, naming, plant and 20 distinct natural variants",
+    "PNG download, corrupt code refused, jsQR scan from actual PNG",
+    "New context LF1 adoption, hash reload, same ID and topology, Remix, cross, credits, local album",
+    "Simulated mobile touch, Vaul, validated collection and scene restore",
+    "Fresh browser context at /potion/#r=...",
+    "Optional GPU request, actual backend webgpu"
+  ],
+  "errors": [],
+  "passed": true,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "changedChannels": 6367,
+  "audioPeaks": [
+    0.07534292340278625,
+    0.002215743763372302
+  ],
+  "flow": {
+    "original": "04javfl",
+    "hash": "1g5q7b6",
+    "remix": "1t12pnm",
+    "child": "13b9uia",
+    "lineage": {
+      "parents": [
+        "1t12pnm",
+        "04javfl"
+      ],
+      "author": "小药师",
+      "name": "雾蓝啵啵",
+      "credits": [
+        {
+          "id": "04javfl",
+          "author": "露露",
+          "role": "original"
+        },
+        {
+          "id": "1t12pnm",
+          "author": "小药师",
+          "role": "remix"
+        },
+        {
+          "id": "1t12pnm",
+          "author": "小药师",
+          "role": "parent"
+        },
+        {
+          "id": "04javfl",
+          "author": "露露",
+          "role": "parent"
+        }
+      ]
+    }
+  },
+  "performance": {
+    "fps": 165,
+    "frames": 1651,
+    "seconds": 10.005,
+    "source": "Pixi ticker",
+    "backend": "webgl",
+    "instances": 20,
+    "variants": 20
+  },
+  "mobileSimulation": {
+    "viewport": "390x844 DPR 2",
+    "fps": 165.1,
+    "frames": 1651,
+    "seconds": 10.003,
+    "source": "Pixi ticker",
+    "backend": "webgl"
+  },
+  "optionalBackend": "webgpu"
+}

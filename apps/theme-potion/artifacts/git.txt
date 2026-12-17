@@ -1,0 +1,262 @@
+﻿> git status -sb
+## theme/potion
+ M apps/theme-potion/src/main.tsx
+?? apps/theme-potion/accept.mjs
+?? apps/theme-potion/artifacts/
+?? apps/theme-potion/size.mjs
+?? apps/theme-potion/src/App.tsx
+?? apps/theme-potion/src/Bottle.tsx
+?? apps/theme-potion/src/Library.tsx
+?? apps/theme-potion/src/botany.ts
+?? apps/theme-potion/src/forest.ts
+?? apps/theme-potion/src/ink.ts
+?? apps/theme-potion/src/plugin.ts
+?? apps/theme-potion/src/sound.ts
+?? apps/theme-potion/src/species.test.ts
+?? apps/theme-potion/src/species.ts
+?? apps/theme-potion/src/spirit.ts
+?? apps/theme-potion/src/store.ts
+?? apps/theme-potion/src/theme.css
+?? apps/theme-potion/src/world.ts
+?? docs/CORE_REQUESTS_theme3.md
+?? docs/STATUS_theme3.md
+exit=0
+> git diff --stat core-v1..HEAD
+exit=0
+> git diff --stat
+ apps/theme-potion/src/main.tsx | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+exit=0
+> git diff --check
+exit=0
+> git status --short --untracked-files=all
+ M apps/theme-potion/src/main.tsx
+?? apps/theme-potion/accept.mjs
+?? apps/theme-potion/artifacts/acceptance.json
+?? apps/theme-potion/artifacts/album.png
+?? apps/theme-potion/artifacts/build.txt
+?? apps/theme-potion/artifacts/day.png
+?? apps/theme-potion/artifacts/dev.json
+?? apps/theme-potion/artifacts/drawer.png
+?? apps/theme-potion/artifacts/editor.png
+?? apps/theme-potion/artifacts/fluff.png
+?? apps/theme-potion/artifacts/fps.json
+?? apps/theme-potion/artifacts/garden-night.png
+?? apps/theme-potion/artifacts/git.txt
+?? apps/theme-potion/artifacts/glass.png
+?? apps/theme-potion/artifacts/gpu-night.png
+?? apps/theme-potion/artifacts/hybrid.png
+?? apps/theme-potion/artifacts/mobile-fps.json
+?? apps/theme-potion/artifacts/mobile-scene.png
+?? apps/theme-potion/artifacts/mobile.png
+?? apps/theme-potion/artifacts/night.png
+?? apps/theme-potion/artifacts/painted.png
+?? apps/theme-potion/artifacts/playwright.txt
+?? apps/theme-potion/artifacts/scene.png
+?? apps/theme-potion/artifacts/share-card.png
+?? apps/theme-potion/artifacts/share.png
+?? apps/theme-potion/artifacts/size.json
+?? apps/theme-potion/artifacts/size.txt
+?? apps/theme-potion/artifacts/typecheck.txt
+?? apps/theme-potion/artifacts/vitest.txt
+?? apps/theme-potion/artifacts/workspace-tests.txt
+?? apps/theme-potion/size.mjs
+?? apps/theme-potion/src/App.tsx
+?? apps/theme-potion/src/Bottle.tsx
+?? apps/theme-potion/src/Library.tsx
+?? apps/theme-potion/src/botany.ts
+?? apps/theme-potion/src/forest.ts
+?? apps/theme-potion/src/ink.ts
+?? apps/theme-potion/src/plugin.ts
+?? apps/theme-potion/src/sound.ts
+?? apps/theme-potion/src/species.test.ts
+?? apps/theme-potion/src/species.ts
+?? apps/theme-potion/src/spirit.ts
+?? apps/theme-potion/src/store.ts
+?? apps/theme-potion/src/theme.css
+?? apps/theme-potion/src/world.ts
+?? docs/CORE_REQUESTS_theme3.md
+?? docs/STATUS_theme3.md
+exit=0
+New files except this evidence file. git diff --no-index returns 1 for differences.
+> git diff --no-index --stat -- /dev/null apps/theme-potion/accept.mjs
+ /dev/null => apps/theme-potion/accept.mjs | 254 ++++++++++++++++++++++++++++++
+ 1 file changed, 254 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/acceptance.json
+ .../theme-potion/artifacts/acceptance.json         | 99 ++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/album.png
+ /dev/null => apps/theme-potion/artifacts/album.png | Bin 0 -> 237729 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/build.txt
+ /dev/null => apps/theme-potion/artifacts/build.txt | 964 +++++++++++++++++++++
+ 1 file changed, 964 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/day.png
+ /dev/null => apps/theme-potion/artifacts/day.png | Bin 0 -> 1808381 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/dev.json
+ /dev/null => apps/theme-potion/artifacts/dev.json | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/drawer.png
+ /dev/null => apps/theme-potion/artifacts/drawer.png | Bin 0 -> 310628 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/editor.png
+ /dev/null => apps/theme-potion/artifacts/editor.png | Bin 0 -> 1804704 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/fluff.png
+ /dev/null => apps/theme-potion/artifacts/fluff.png | Bin 0 -> 1807604 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/fps.json
+ /dev/null => apps/theme-potion/artifacts/fps.json | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/garden-night.png
+ .../theme-potion/artifacts/garden-night.png           | Bin 0 -> 2210345 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/glass.png
+ /dev/null => apps/theme-potion/artifacts/glass.png | Bin 0 -> 1806595 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/gpu-night.png
+ .../null => apps/theme-potion/artifacts/gpu-night.png | Bin 0 -> 1808303 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/hybrid.png
+ /dev/null => apps/theme-potion/artifacts/hybrid.png | Bin 0 -> 620414 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/mobile-fps.json
+ /dev/null => apps/theme-potion/artifacts/mobile-fps.json | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/mobile-scene.png
+ .../theme-potion/artifacts/mobile-scene.png           | Bin 0 -> 1675395 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/mobile.png
+ /dev/null => apps/theme-potion/artifacts/mobile.png | Bin 0 -> 1371019 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/night.png
+ /dev/null => apps/theme-potion/artifacts/night.png | Bin 0 -> 1808897 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/painted.png
+ /dev/null => apps/theme-potion/artifacts/painted.png | Bin 0 -> 1809419 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/playwright.txt
+ .../theme-potion/artifacts/playwright.txt             | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/scene.png
+ /dev/null => apps/theme-potion/artifacts/scene.png | Bin 0 -> 2189089 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/share-card.png
+ .../theme-potion/artifacts/share-card.png             | Bin 0 -> 3402894 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/share.png
+ /dev/null => apps/theme-potion/artifacts/share.png | Bin 0 -> 625663 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/size.json
+ /dev/null => apps/theme-potion/artifacts/size.json | 122 +++++++++++++++++++++
+ 1 file changed, 122 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/size.txt
+ /dev/null => apps/theme-potion/artifacts/size.txt | 48 +++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/typecheck.txt
+ /dev/null => apps/theme-potion/artifacts/typecheck.txt | 7 +++++++
+ 1 file changed, 7 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/vitest.txt
+ /dev/null => apps/theme-potion/artifacts/vitest.txt | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/artifacts/workspace-tests.txt
+ /dev/null => apps/theme-potion/artifacts/workspace-tests.txt | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/size.mjs
+ /dev/null => apps/theme-potion/size.mjs | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/App.tsx
+ /dev/null => apps/theme-potion/src/App.tsx | 174 +++++++++++++++++++++++++++++
+ 1 file changed, 174 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/Bottle.tsx
+ /dev/null => apps/theme-potion/src/Bottle.tsx | 39 +++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/Library.tsx
+ /dev/null => apps/theme-potion/src/Library.tsx | 116 +++++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/botany.ts
+ /dev/null => apps/theme-potion/src/botany.ts | 139 +++++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/forest.ts
+ /dev/null => apps/theme-potion/src/forest.ts | 81 ++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/ink.ts
+ /dev/null => apps/theme-potion/src/ink.ts | 81 +++++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/plugin.ts
+ /dev/null => apps/theme-potion/src/plugin.ts | 150 +++++++++++++++++++++++++++
+ 1 file changed, 150 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/sound.ts
+ /dev/null => apps/theme-potion/src/sound.ts | 60 +++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/species.test.ts
+ /dev/null => apps/theme-potion/src/species.test.ts | 82 ++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/species.ts
+ /dev/null => apps/theme-potion/src/species.ts | 107 ++++++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/spirit.ts
+ /dev/null => apps/theme-potion/src/spirit.ts | 135 +++++++++++++++++++++++++++
+ 1 file changed, 135 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/store.ts
+ /dev/null => apps/theme-potion/src/store.ts | 139 ++++++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/theme.css
+ /dev/null => apps/theme-potion/src/theme.css | 177 +++++++++++++++++++++++++++
+ 1 file changed, 177 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null apps/theme-potion/src/world.ts
+ /dev/null => apps/theme-potion/src/world.ts | 147 ++++++++++++++++++++++++++++
+ 1 file changed, 147 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null docs/CORE_REQUESTS_theme3.md
+ /dev/null => docs/CORE_REQUESTS_theme3.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+exit=1
+> git diff --no-index --stat -- /dev/null docs/STATUS_theme3.md
+ /dev/null => docs/STATUS_theme3.md | 77 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+exit=1
+Scope pass, 47 files. No changes outside apps/theme-potion/ and docs/{CORE_REQUESTS,STATUS}_theme3.md.

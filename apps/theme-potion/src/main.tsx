@@ -1,4 +1,7 @@
 import { createRoot } from 'react-dom/client'
-import { Example } from '@liveflora/theme-sandbox/example'
+import '@liveflora/ui-kit/styles.css'
+import './theme.css'
+import {App} from './App'
 
-createRoot(document.getElementById('root')!).render(<Example theme="potion" />)
+document.documentElement.dataset.theme='potion'
+createRoot(document.getElementById('root')!).render(<App/>)

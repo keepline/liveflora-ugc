@@ -1,0 +1,122 @@
+{
+  "created": "2026-12-17T07:33:09.573Z",
+  "gzipLevel": 9,
+  "entryJS": 287349,
+  "allJS": 476283,
+  "totalHTMLCSSJS": 483199,
+  "gzip": {
+    "index.html": 356,
+    "assets/browser-KVDvkFxm.js": 8734,
+    "assets/browserAll-CJ0CNxRH.js": 11179,
+    "assets/CanvasPool-Bov3dLvO.js": 1168,
+    "assets/CanvasRenderer-DIVzo6uD.js": 27743,
+    "assets/getTexelRangeRects-ESBNFNsk.js": 2694,
+    "assets/getTextureBatchBindGroup-BYbb01cf.js": 267,
+    "assets/index-CBRP6HTp.css": 6560,
+    "assets/index-CQ2Db_wH.js": 287349,
+    "assets/init-rs9KfLot.js": 4828,
+    "assets/jsQR-DFuL69al.js": 46337,
+    "assets/RenderTargetSystem-CexrJ8KU.js": 18417,
+    "assets/tweakpane-BCGyHVzU.js": 29828,
+    "assets/WebGLRenderer-D9KSp6uK.js": 20549,
+    "assets/WebGPURenderer-CiIDZdDH.js": 17127,
+    "assets/webworkerAll-BeUMwofM.js": 63
+  },
+  "recipe": {
+    "sample": {
+      "v": 1,
+      "theme": "potion",
+      "species": "budling",
+      "seed": 241923,
+      "topology": {
+        "plant": 0.6235294117647059,
+        "spirit": 0.27058823529411763
+      },
+      "style": {
+        "material": 0,
+        "rare": 0
+      },
+      "physics": {
+        "bounce": 0.6509803921568628,
+        "wind": 0.4588235294117647
+      },
+      "daynight": {
+        "lift": 0.6,
+        "time": 0.5019607843137255
+      },
+      "audio": {
+        "ambience": 0.3215686274509804,
+        "pitch": 0.6823529411764706
+      },
+      "palette": [
+        "#95DFBA",
+        "#FF937D",
+        "#429D8B",
+        "#EB7488",
+        "#F6B444",
+        "#5ABC83",
+        "#52BBD9",
+        "#A38ADD"
+      ],
+      "strokes": [
+        {
+          "x": 0.3597262952101662,
+          "y": 0.4398826979472141,
+          "r": 0.10980392156862745,
+          "color": 3,
+          "pigment": 0.9019607843137255,
+          "t": 1
+        },
+        {
+          "x": 0.3998044965786901,
+          "y": 0.520039100684262,
+          "r": 0.10980392156862745,
+          "color": 4,
+          "pigment": 0.9019607843137255,
+          "t": 3
+        },
+        {
+          "x": 0.4398826979472141,
+          "y": 0.4398826979472141,
+          "r": 0.10980392156862745,
+          "color": 5,
+          "pigment": 0.9019607843137255,
+          "t": 5
+        },
+        {
+          "x": 0.47996089931573804,
+          "y": 0.520039100684262,
+          "r": 0.10980392156862745,
+          "color": 6,
+          "pigment": 0.9019607843137255,
+          "t": 7
+        },
+        {
+          "x": 0.520039100684262,
+          "y": 0.4398826979472141,
+          "r": 0.10980392156862745,
+          "color": 7,
+          "pigment": 0.9019607843137255,
+          "t": 9
+        },
+        {
+          "x": 0.5601173020527859,
+          "y": 0.520039100684262,
+          "r": 0.10980392156862745,
+          "color": 3,
+          "pigment": 0.9019607843137255,
+          "t": 11
+        }
+      ],
+      "lineage": {
+        "parents": [],
+        "author": "小药师",
+        "name": "薄荷啵啵"
+      }
+    },
+    "jsonBytes": 1214,
+    "packedBytes": 231,
+    "codeChars": 324,
+    "linkBytes": 356
+  }
+}

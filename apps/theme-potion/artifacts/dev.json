@@ -1,0 +1,16 @@
+{
+  "command": "Vite createServer({root: apps/theme-potion}), Playwright Chromium",
+  "url": "http://127.0.0.1:5173/",
+  "canvas": {
+    "backend": "webgl",
+    "id": "1ihwflq",
+    "hash": "0j5jvf1",
+    "strokes": "0",
+    "instances": "1",
+    "variants": "0",
+    "frames": "12"
+  },
+  "tools": 632,
+  "view": 632,
+  "errors": []
+}

@@ -1,0 +1,48 @@
+﻿node apps/theme-potion/size.mjs
+{
+  created: '2026-12-17T07:33:09.573Z',
+  gzipLevel: 9,
+  entryJS: 287349,
+  allJS: 476283,
+  totalHTMLCSSJS: 483199,
+  gzip: {
+    'index.html': 356,
+    'assets/browser-KVDvkFxm.js': 8734,
+    'assets/browserAll-CJ0CNxRH.js': 11179,
+    'assets/CanvasPool-Bov3dLvO.js': 1168,
+    'assets/CanvasRenderer-DIVzo6uD.js': 27743,
+    'assets/getTexelRangeRects-ESBNFNsk.js': 2694,
+    'assets/getTextureBatchBindGroup-BYbb01cf.js': 267,
+    'assets/index-CBRP6HTp.css': 6560,
+    'assets/index-CQ2Db_wH.js': 287349,
+    'assets/init-rs9KfLot.js': 4828,
+    'assets/jsQR-DFuL69al.js': 46337,
+    'assets/RenderTargetSystem-CexrJ8KU.js': 18417,
+    'assets/tweakpane-BCGyHVzU.js': 29828,
+    'assets/WebGLRenderer-D9KSp6uK.js': 20549,
+    'assets/WebGPURenderer-CiIDZdDH.js': 17127,
+    'assets/webworkerAll-BeUMwofM.js': 63
+  },
+  recipe: {
+    sample: {
+      v: 1,
+      theme: 'potion',
+      species: 'budling',
+      seed: 241923,
+      topology: [Object],
+      style: [Object],
+      physics: [Object],
+      daynight: [Object],
+      audio: [Object],
+      palette: [Array],
+      strokes: [Array],
+      lineage: [Object]
+    },
+    jsonBytes: 1214,
+    packedBytes: 231,
+    codeChars: 324,
+    linkBytes: 356
+  }
+}
+
+exit=0

@@ -1,0 +1,19 @@
+﻿node apps/theme-potion/accept.mjs
+WebGL2, interaction, day/night cycle, Web Audio output, advanced pane and three materials
+Reroll, local mutations, undo/redo, naming, plant and 20 distinct natural variants
+PNG download, corrupt code refused, jsQR scan from actual PNG
+New context LF1 adoption, hash reload, same ID and topology, Remix, cross, credits, local album
+{
+  fps: 165,
+  frames: 1651,
+  seconds: 10.005,
+  source: 'Pixi ticker',
+  backend: 'webgl',
+  instances: 20,
+  variants: 20
+}
+Simulated mobile touch, Vaul, validated collection and scene restore
+Fresh browser context at /potion/#r=...
+Optional GPU request, actual backend webgpu
+
+exit=0
