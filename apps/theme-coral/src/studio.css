@@ -70,13 +70,15 @@ aside section+section{border-top:var(--line)}
 aside h3{justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:.065em;margin:0 0 16px;line-height:24px}
 aside h3 small{color:var(--a)}
 aside h3 span{height:24px;margin-right:-7px}
-.species{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.species{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.species button{font-size:13px}
+.grass-colors{margin-top:14px}
 .species button{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;height:clamp(85px,11vh,119px);border:var(--line);background:radial-gradient(ellipse at 50% 35%,#30516d60,#12263a 74%);border-radius:13px;color:#c8d9e8;gap:4px;font-weight:500}
 .species button:hover{border-color:#60f4db7a}
 .species button[aria-pressed=true]{background:radial-gradient(ellipse at 50% 40%,#225861aa,#113839);border-color:#66e7d3;color:#86ffeb}
 .species svg.lucide{position:absolute;top:8px;right:8px;width:15px;height:15px;stroke-width:2.7}
 .thumb{display:block;width:62px;height:62px;flex-shrink:0}
-.species .thumb{height:clamp(49px,6.6vh,73px);width:auto}
+.species .thumb{max-width:100%;object-fit:contain;height:clamp(49px,6.6vh,73px);width:auto}
 .palette{display:flex;align-items:center;justify-content:space-between}
 .palette button{display:grid;place-items:center;width:35px;height:35px;border-radius:100%;border:1.5px solid transparent}
 .palette span{width:24px;height:24px;display:block;border-radius:100%;background:radial-gradient(ellipse at 34% 24%,#ffffffa3,transparent 48%),currentColor;box-shadow:0 0 15px color-mix(in srgb,currentColor 34%,transparent),inset 0 -2px 3px #0002;transition:transform .16s}

@@ -75,3 +75,11 @@ fatal: Unable to create 'D:/AI/liveflora-ugc/.git/worktrees/potion/index.lock': 
 ```
 
 `git diff --check` 退出 0。普通 diff 不显示新文件，另存 [完整工作区状态与逐文件统计](../apps/theme-potion/artifacts/git.txt)，包括 `git status --short --untracked-files=all` 和针对未跟踪文件的 `git diff --no-index --stat`。只允许 apps/theme-potion/ 和上面两份题材文档。
+
+## Phase 2 接入 · 2026-12-17
+
+[集合](../apps/theme-potion/src/species.ts) 改用 LS1 library / greenhouse，实例按原顺序保存每条描述，温室保留时刻。旧「灵芽1」集合与原有本地记录继续可读。图鉴录入时把非空描述写入 `lineage.note`，随单株口令、二维码和分享卡传递。修改描述会改变作品 ID，旧记录仅在主动编辑时写入新字段。导入集合时先整包校验，同 ID 的本地图鉴保留已有记录。
+
+夜间每次哼鸣调用共享 AudioEngine 的事件音色 hum，和日间风声、点染共用一条总线。实测 Chrome 输出只有一个目标连接，观察到 5.3 Hz 调制和 416 Hz 载波，波形绝对峰值约 0.01622，静音后为 0。
+
+[全量检查](STATUS_core.md#phase-2-集成与发布) 均退出 0。Playwright 验证了两项集合、空描述与含表情的描述、午夜时刻、图鉴和温室的独立链接重开，以及旧 JSON 导入与刷新。可从 `.local/phase2/pages.json` 和 `screenshots/potion-pages.png` 复查，未做主观听音。

@@ -23,7 +23,7 @@ const files=readdirSync(dist,{recursive:true,encoding:'utf8'}).filter(f=>/\.(htm
 })
 const total=list=>list.reduce((n,f)=>n+f.gzip,0)
 const js=files.filter(f=>f.file.endsWith('.js'))
-const recipes=['jelly','branch'].map(kind=>{
+const recipes=['jelly','branch','anemone'].map(kind=>{
   const work=createWork(kind,24816,'星河')
   const r=canonical({...work,strokes:work.palette.map((_,i)=>({x:.34+.06*i,y:.25+.05*i,r:.096,pigment:.98,t:i,color:i}))})
   const code=encodeRecipe(r)

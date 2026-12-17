@@ -3,6 +3,7 @@ import {cpus,platform,release,arch} from 'node:os'
 import {resolve,join} from 'node:path'
 import {mkdir,readFile} from 'node:fs/promises'
 import {launch,trackErrors,measure,writeReport} from '../../../tools/visual-check/common.mjs'
+import {decodeScene} from '@liveflora/core-share'
 import {preview} from 'vite'
 
 const root=resolve(import.meta.dirname,'..'),dir=join(root,'artifacts')
@@ -167,7 +168,7 @@ async function verify(p){
   const shared=await browser.newPage()
   const sharedErrors=trackErrors(shared)
   report.errors.push(sharedErrors)
-  await shared.goto(url+'flora/#r='+code)
+  await shared.goto(url+'#r='+code)
   await waitFrames(shared)
   report.link=await data(shared)
   assert.equal(report.link.id,source.id)
@@ -228,12 +229,13 @@ async function verify(p){
   assert(perf.seconds>=10)
   report.performance=perf
   await writeReport(dir,'fps',perf)
-  const file=await save(p,'导出花圃','garden.json')
-  const doc=JSON.parse(await readFile(file,'utf8'))
-  assert.equal(doc.plants.length,20)
+  const file=await save(p,'导出花圃','garden.ls1')
+  const doc=decodeScene(await readFile(file,'utf8'))
+  assert(doc.ok)
+  assert.equal(doc.scene.instances.length,20)
   await click('移除选中花株')
   assert.equal((await data(p)).count,'19')
-  await p.locator('input[accept=".json,application/json"]').setInputFiles(file)
+  await p.locator('input[accept*=".ls1"]').setInputFiles(file)
   await p.waitForFunction(()=>document.querySelector('.viewport canvas').dataset.variants==='20')
   await click('采种')
   await click('夜');await p.waitForTimeout(1900)

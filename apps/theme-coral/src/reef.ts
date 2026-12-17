@@ -1,12 +1,12 @@
 import { quantize, recipeId } from '@liveflora/core-recipe'
-import { decodeRecipe, encodeRecipe } from '@liveflora/core-share'
+import { decodeAny, decodeRecipe, encodeScene, SCENE_LIMITS, type SceneV1 } from '@liveflora/core-share'
 import { hashToString, createRng } from '@liveflora/core-rng'
-import { checked } from './genes.ts'
+import { checked, checkedSite } from './genes.ts'
 import type { Work } from './genes.ts'
 
 export type Site={work:Work,x:number,y:number,size:number,salt:number}
 export type Reef={sites:Site[],time:number}
-export const limit=24
+export const limit=SCENE_LIMITS.reef.max
 const q=(x:number)=>quantize(x,1023)
 export function populate(reef:Reef,r:Work,total=reef.sites.length+1):Reef {
   if(total>limit) throw new Error('礁盘已满，请先移除一个生物')
@@ -20,29 +20,50 @@ export function populate(reef:Reef,r:Work,total=reef.sites.length+1):Reef {
     const used=new Set(sites.map(s=>s.salt))
     let salt=rng.int(0,2047)
     while(used.has(salt)) salt=(salt+1)%2048
-    sites.push({work:r,x:q(x),y:q(y),size:quantize(rng.range(.25,.93)),salt})
+    if(r.species==='seagrass'){
+      const n=sites.filter(s=>s.work.species==='seagrass').length
+      sites.push({work:r,x:[.28,.73,.16,.85,.39,.64][n%6]+Math.floor(n/6)*.024,y:.662+(n%3)*.035-Math.floor(n/6)*.052,size:.76,salt})
+    }else if(r.species==='anemone'){
+      sites.push({work:r,x:q(x),y:q(y-.145),size:Math.max(.76,quantize(rng.range(.25,.93))),salt})
+    }else sites.push({work:r,x:q(x),y:q(y),size:quantize(rng.range(.25,.93)),salt})
   }
   return {...reef,sites}
 }
 
-// TODO(core-share): replace the scene manifest with a native, length-bounded scene codec.
-// Each LF1 entry keeps its own CRC and validation. The manifest binds the ordered dictionary.
-export function reefCode({sites,time}:Reef) {
-  if(!sites.length || sites.length>limit) throw new Error('礁盘需要 1 至 24 个生物')
-  const dictionary=new Map<Work,string>()
-  for(const {work} of sites)if(!dictionary.has(work))dictionary.set(work,encodeRecipe(work))
-  const works=[...new Set(dictionary.values())]
-  const manifest:Work={v:1,theme:'coral',species:'reef-1',seed:1,topology:{},style:{},physics:{},audio:{},
-    palette:['#FFFFFF'],daynight:{time},lineage:{parents:[],name:hashToString(works.join('~'))},
-    strokes:sites.map(s=>({x:s.x,y:s.y,r:s.size,color:0,pigment:1,t:s.salt*32+works.indexOf(dictionary.get(s.work)!)}))}
-  return [encodeRecipe(manifest),...works].join('~')
+export function reefScene({sites,time}:Reef):SceneV1 {
+  return {v:1,kind:'reef',theme:'coral',time,recipes:sites.map(s=>s.work),
+    instances:sites.map(({x,y,size,salt},recipe)=>({recipe,x,y,size,variant:salt}))}
+}
+export const reefCode=(reef:Reef)=>encodeScene(reefScene(reef))
+function fromScene(scene:SceneV1):Reef {
+  if(scene.kind!=='reef'||scene.time===undefined)throw new Error('请选择带潮汐时间的礁盘')
+  const works=scene.recipes.map(checkedSite)
+  const used=new Set<number>()
+  const sites=scene.instances.map(({recipe,x,y,size,variant:salt})=>{
+    if(salt==null||used.has(salt))throw new Error('礁盘变体种子缺失或重复')
+    used.add(salt)
+    return {work:works[recipe],x,y,size,salt}
+  })
+  return {sites,time:scene.time}
+}
+export function readTransfer(text:string):Reef|Work {
+  if(text.trimStart().startsWith('LF1.')&&text.includes('~'))return legacyReef(text)
+  const result=decodeAny(text)
+  if(!result.ok)throw new Error(result.error)
+  return result.type==='scene'?fromScene(result.scene):checked(result.recipe)
+}
+export function parseReef(text:string):Reef {
+  const result=readTransfer(text)
+  if(!('sites' in result))throw new Error('需要整座礁盘的口令')
+  return result
 }
 export function readCode(text:string) {
   const result=decodeRecipe(text)
   if(!result.ok) throw new Error(result.error)
   return result.recipe
 }
-export function parseReef(input:string):Reef {
+// Phase 1 used a checksummed LF1 manifest followed by a tilde-separated dictionary.
+function legacyReef(input:string):Reef {
   if(input.length>56000) throw new Error('礁盘口令过长')
   const [head,...items]=input.trim().split('~')
   const meta=readCode(head)
@@ -59,4 +80,3 @@ export function parseReef(input:string):Reef {
     throw new Error('礁盘索引重复或未使用')
   return {sites,time:meta.daynight.time}
 }
-export const normalReef=(r:Reef)=>({...r,time:quantize(r.time),sites:r.sites.map(s=>({...s,x:q(s.x),y:q(s.y),size:quantize(s.size)}))})

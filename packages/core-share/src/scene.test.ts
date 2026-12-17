@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { crc32, deflateRawSync, inflateRawSync } from 'node:zlib'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { canonical, packRecipe, recipeId } from '@liveflora/core-recipe'
 import type { RecipeV1, Theme } from '@liveflora/core-recipe'
 import {
@@ -19,6 +19,18 @@ const garden:SceneV1 = {
   instances:[{...place,variant:null},{...place,x:.365,variant:0},{...place,variant:0xffffffff}],
 }
 const origin = 'https://example.invalid'
+
+it('uses the page directory by default and keeps explicit origin routing',()=>{
+  const dir=origin+'/liveflora-ugc/flora/'
+  const r=garden.recipes[0]
+  vi.stubGlobal('document',{baseURI:dir+'index.html?gpu=1#r=old'})
+  try {
+    expect(shareLink(r)).toBe(dir+'#r='+encodeRecipe(r))
+    expect(sceneLink(garden)).toBe(dir+'#s='+encodeScene(garden))
+    expect(shareLink(r,origin+'/other/')).toBe(origin+'/flora/#r='+encodeRecipe(r))
+    expect(sceneLink(garden,origin+'/other/')).toBe(origin+'/flora/#s='+encodeScene(garden))
+  } finally { vi.unstubAllGlobals() }
+})
 
 // Build valid outer checksums independently to exercise the inner validation.
 function wrap(bytes:Uint8Array) {

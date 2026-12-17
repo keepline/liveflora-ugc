@@ -35,16 +35,18 @@ export async function lagoon(canvas:HTMLCanvasElement){
   const get=useStudio.getState
   let current:Creature[]=[],skins=new Map<string,Skin>()
   let t=0,frames=0,lightingTick=0
-  const clear=()=>{
+  const clear=(keepSkins=false)=>{
     detach?.();detach=undefined
     current.forEach(c=>c.destroy());current=[]
-    skins.forEach(s=>s.destroy());skins.clear()
+    if(!keepSkins){skins.forEach(s=>s.destroy());skins.clear()}
   }
   function build(){
-    clear()
     const s=get(),editor=s.view==='editor'
+    clear(!editor)
+    const used=new Set<string>()
     plants.filters=editor?[wash.filter]:null
     const add=(r:Work,code:string,seed?:number)=>{
+      used.add(code)
       const shape=anatomy(r)
       if(!skins.has(code))skins.set(code,new Skin(r,shape,editor))
       const c=new Creature(r,skins.get(code)!,seed)
@@ -56,6 +58,7 @@ export async function lagoon(canvas:HTMLCanvasElement){
       const v=variant(site.work,site.salt)
       add(site.work,v.id,v.variantSeed)
     })
+    for(const [code,skin] of skins)if(!used.has(code)){skin.destroy();skins.delete(code)}
     canvas.dataset.count=String(current.length)
     canvas.dataset.skins=String(skins.size)
     canvas.dataset.variants=String(new Set(s.reef.sites.map(v=>v.salt)).size)
@@ -157,10 +160,12 @@ export async function lagoon(canvas:HTMLCanvasElement){
     }
     current.forEach((c,i)=>{
       if(editor){
-        const size=Math.min(w*(s.work.species==='branch'?1.08:1.51),h*(w<650?.88:s.work.species==='branch'?.914:1.01))
-        c.setLayout(w*.5,h*(w<650?.45:s.work.species==='branch'?.443:.466),size,w,h)
+        const jelly=s.work.species==='jelly'
+        const size=Math.min(w*(jelly?1.51:1.08),h*(w<650?.88:jelly?1.01:.914))
+        c.setLayout(w*.5,h*(w<650?.45:jelly?.466:.443),size,w,h)
       }else if(i!==drag?.index){
-        const site=s.reef.sites[i],scale=(.12+site.size*.24)*Math.min(w*.96,h)
+        const site=s.reef.sites[i],grass=c.work.species==='seagrass'
+        const scale=(.12+site.size*(grass?.38:c.work.species==='anemone'?.35:.24))*Math.min(w*.96,h)
         c.setLayout(site.x*w,site.y*h,scale,w,h)
         c.root.zIndex=Math.round(site.y*h)
       }

@@ -36,8 +36,10 @@ async function start(options={viewport:report.viewport},location=url){
   await p.addInitScript(()=>{
     const connect=AudioNode.prototype.connect
     window.peaks=[]
+    window.humModulated=false
     AudioNode.prototype.connect=function(...args){
       const result=connect.apply(this,args)
+      if(args[0] instanceof AudioParam && this instanceof GainNode)window.humModulated=true
       if(args[0]===this.context.destination){
         const analyser=this.context.createAnalyser(),samples=new Float32Array(analyser.fftSize)
         connect.call(this,analyser)
@@ -103,7 +105,8 @@ try{
   await click('绒毛')
   await snap('fluff')
   report.audioPeaks=await p.evaluate(()=>window.peaks)
-  assert(report.audioPeaks.length>=2&&report.audioPeaks.every(n=>n>.001))
+  assert(report.audioPeaks.length===1&&report.audioPeaks[0]>.001)
+  assert(await p.evaluate(()=>window.humModulated))
   await click('果冻')
   check('WebGL2, interaction, day/night cycle, Web Audio output, advanced pane and three materials')
   await click('换一组')
@@ -229,14 +232,14 @@ try{
   await writeReport(dir,'mobile-fps',report.mobileSimulation)
   await p.close()
   check('Simulated mobile touch, Vaul, validated collection and scene restore')
-  await start(undefined,url+'potion/#r='+text)
+  await start(undefined,url+'#r='+text)
   assert.equal((await state()).id,saved.id)
   await click('玻璃')
   await click('Remix')
   await click('分享')
   assert.equal(readRecipe(await code()).style.material,1)
   await p.close()
-  check('Fresh browser context at /potion/#r=...')
+  check('Fresh browser context at /#r=...')
   await start(undefined,url+'?gpu=1')
   report.optionalBackend=(await state()).backend
   await click('午夜')

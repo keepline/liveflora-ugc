@@ -8,7 +8,7 @@ import {topology,topologyHash} from './recipe'
 import {appearance,type Plant} from './scene'
 import {landscape,glowArt,haze} from './landscape'
 import {clamp,mix,dot,paper} from './painting'
-import {addDrop,addPlant,edit,safely,set,state,useStudio} from './store'
+import {addDrop,addPlant,changeLight,light,safely,set,state,useStudio} from './store'
 
 type Instance={plugin:ReturnType<typeof floraPlugin>,display:Container,holder:Container,place?:Plant,index:number}
 const painted=(r:RecipeV1)=>JSON.stringify([r.seed,r.species,r.topology,r.style,r.palette,r.physics.elasticity])
@@ -45,9 +45,9 @@ export async function mount(canvas:HTMLCanvasElement) {
     s.width=w;s.height=h
   }
   function sky(){
-    const {garden,r}=state()
+    const {garden}=state()
     replace(ground,landscape(w,h,garden))
-    replace(moon,glowArt(w,h,garden,r.daynight.lamp>.5))
+    replace(moon,glowArt(w,h,garden,light(state()).lamp>.5))
   }
   function layout(){
     const {garden,selected}=state()
@@ -147,13 +147,13 @@ export async function mount(canvas:HTMLCanvasElement) {
     field.strength=r.physics.wind
     audio.configure(r,sounds)
   }
-  resize();build();metadata();lighting(state().r.daynight.time)
+  resize();build();metadata();lighting(light(state()).time)
   const unsubscribe=useStudio.subscribe((s,last)=>{
     const {r,garden}=s
     if(s.sound!==last.sound)audio.setMuted(!s.sound)
-    if(s.auto!==last.auto&&!s.auto)lighting(r.daynight.time)
+    if(s.auto!==last.auto&&!s.auto)lighting(light(s).time)
     if(r!==last.r)metadata()
-    if(garden!==last.garden||r.daynight.lamp!==last.r.daynight.lamp)sky()
+    if(garden!==last.garden||light(s).lamp!==light(last).lamp)sky()
     if(garden!==last.garden||garden&&s.plants!==last.plants||!garden&&painted(r)!==painted(last.r))build()
     else if(!garden&&JSON.stringify(r.strokes)!==JSON.stringify(last.r.strokes)) {
       if(r.strokes.length===last.r.strokes.length+1&&JSON.stringify(r.strokes.slice(0,-1))===JSON.stringify(last.r.strokes)){
@@ -162,7 +162,7 @@ export async function mount(canvas:HTMLCanvasElement) {
         sprites[0].plugin.paintBrush(stroke)
       }else build()
     } else if(s.selected!==last.selected)layout()
-    if(!s.auto||time===-1||r.daynight.time!==last.r.daynight.time)lighting(r.daynight.time)
+    if(!s.auto||time===-1||light(s).time!==light(last).time)lighting(light(s).time)
   })
   app.ticker.add(ticker=>{
     const dt=Math.min(.05,ticker.deltaMS/1000)
@@ -238,7 +238,7 @@ export async function mount(canvas:HTMLCanvasElement) {
       for(const s of sprites)s.plugin.finish()
       return engine.snapshot()
     },
-    stopAuto(){safely(()=>edit({daynight:{...state().r.daynight,time:clock.time}},{auto:false}))},
+    stopAuto(){safely(()=>changeLight({time:clock.time}))},
     destroy(){
       unsubscribe()
       canvas.removeEventListener('pointerdown',handle)

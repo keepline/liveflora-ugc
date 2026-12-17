@@ -1,17 +1,17 @@
 import { createRoot } from 'react-dom/client'
 import { useEffect,useRef,useState } from 'react'
 import type { ReactNode } from 'react'
-import { AdvancedPane, Attribution, Button, Dialog, DialogContent, SharePanel, Slider, Toaster, Workspace, toast } from '@liveflora/ui-kit'
+import { AdvancedPane, Attribution, Button, Dialog, DialogContent, SceneLinkButton, SharePanel, Slider, Toaster, Workspace, toast } from '@liveflora/ui-kit'
 import { BookOpen, Bookmark, Check, ChevronRight, Copy, Dna, Download, Droplets, GitFork, Maximize2, Minimize2, MoonStar, Pause, PencilLine, Play, Plus, Redo2, ScanLine, Share2, Shuffle, Sun, Sunset, Trash2, Undo2, Upload, Volume2, VolumeX, Waves, Sparkles, Layers3, Hand, Star } from 'lucide-react'
 import { recipeId } from '@liveflora/core-recipe'
 import { scanImage } from '@liveflora/core-share'
-import { anatomy,createWork,kinds,rarity } from './genes'
+import { anatomy,createWork,grassColors,kinds,leafCount,rarity } from './genes'
 import type { Kind,Work } from './genes'
 import { dye, illustrate } from './illustrate'
 import { actions,attempt,useStudio } from './store'
 import { lagoon } from './lagoon'
 import type { Lagoon } from './lagoon'
-import { readCode,reefCode } from './reef'
+import { limit,reefCode,reefScene } from './reef'
 import '@liveflora/ui-kit/styles.css'
 import './studio.css'
 
@@ -19,7 +19,7 @@ document.documentElement.dataset.theme='coral'
 type Modal='name'|'library'|'cross'|'share'|'import'|'scene'|null
 type Open=(v:Modal)=>void
 const get=useStudio.getState,set=useStudio.setState
-const previews={jelly:createWork('jelly',24816),branch:createWork('branch',24816)}
+const previews={jelly:createWork('jelly',24816),branch:createWork('branch',24816),anemone:createWork('anemone',24816)}
 let sea:Lagoon|undefined
 
 function Brand(){
@@ -83,7 +83,7 @@ function Controls(){
     <div className="fields">
       <section>
         <h3>生物类型</h3>
-        <div className="species">{(['jelly','branch'] as const).map(kind=>
+        <div className="species">{(Object.keys(kinds) as Kind[]).map(kind=>
           <button key={kind} aria-pressed={r.species===kind} onClick={()=>{if(r.species!==kind)attempt(()=>actions.reroll(kind))}}>
             <Thumb work={previews[kind]}/>{kinds[kind]}{r.species===kind&&<Check/>}
           </button>)}</div>
@@ -111,19 +111,34 @@ function Controls(){
     </div>
   </aside>
 }
+function GrassControls({work,size,index}:{work:Work,size:number,index:number}){
+  const count=leafCount(work)
+  return <section>
+    <h3>编辑海草<span><Icon title="移除海草" click={()=>attempt(actions.remove)}><Trash2/></Icon></span></h3>
+    <Range name="海草高度" value={size} change={size=>actions.site(index,{size})}/>
+    <label className="range"><span>叶片数<output>{count} 片</output></span>
+      <Slider label="叶片数" min={4} max={16} step={1} value={[count]}
+        onValueChange={([v])=>attempt(()=>actions.grass({density:(v-4)/12}))}/></label>
+    <Range name="叶片弯曲" value={work.topology.curl} change={curl=>actions.grass({curl})}/>
+    <div className="palette grass-colors">{grassColors.map((color,i)=>
+      <button key={color} style={{color}} aria-label={'海草颜色 '+(i+1)} aria-pressed={work.palette[0]===color}
+        onClick={()=>attempt(()=>actions.grass({color}))}><span/></button>)}</div>
+  </section>
+}
 function ReefControls({open}:{open:Open}){
   const {reef,selected}=useStudio(),site=reef.sites[selected]
-  const count=reef.sites.length
+  const count=reef.sites.length,grass=site?.work.species==='seagrass'
   return <aside>
     <div className="fields">
-      <section><h3>共创礁盘<small>{count} / 24</small></h3>
-        <p>拖动生物调整位置。导出礁盘口令，邀请朋友接力创作。</p>
+      <section><h3>共创礁盘<small>{count} / {limit}</small></h3>
+        <p>点选生物或海草，拖动调整位置。可将礁盘口令分享给朋友。</p>
         <div className="row">
           <Button onClick={()=>actions.view('editor')}><Plus/>继续创作</Button>
-          <Button disabled={count>=20} onClick={()=>attempt(actions.fill)}>繁衍至 20 株</Button>
+          <Button disabled={count>=20||grass} onClick={()=>attempt(actions.fill)}>繁衍至 20 株</Button>
         </div>
+        <Button className="wide" disabled={count>=limit} onClick={()=>attempt(actions.addGrass)}><Plus/>添加海草</Button>
       </section>
-      {site&&<section>
+      {grass?<GrassControls work={site.work} size={site.size} index={selected}/>:site&&<section>
         <h3>当前生物<span>
           <Icon title="移除生物" click={()=>attempt(actions.remove)}><Trash2/></Icon></span></h3>
         <div className="selection"><Thumb work={site.work}/><div><b>{site.work.lineage.name}</b><Attribution lineage={site.work.lineage}/></div></div>
@@ -131,7 +146,7 @@ function ReefControls({open}:{open:Open}){
         <Button className="wide" onClick={()=>{actions.open(site.work);open('share')}}><Share2/>分享选中生物</Button>
       </section>}
       <Tide/>
-      {count>0&&<section><h3>生物列表</h3>
+      {count>0&&<section><h3>生物与海草</h3>
         <div className="sites">{reef.sites.map((s,i)=>
           <button key={s.salt} title={s.work.lineage.name+' · '+s.work.lineage.author} aria-pressed={selected===i}
             onClick={()=>set({selected:i})}><i style={{background:s.work.palette[0]}}/>{i+1}</button>)}</div>
@@ -178,7 +193,7 @@ function Stage({open}:{open:Open}){
       </div>
     </div>:<>
       {site&&<span className="marker" style={{left:site.x*100+'%',top:site.y*100+'%'}}/>}
-      <div className="dock"><p><Hand/>{site?'拖动生物调整位置':'从创作台种入你的第一个生物'}</p>
+      <div className="dock"><p><Hand/>{site?'点选并拖动生物或海草':'种入生物，或在面板添加海草'}</p>
         <div className="tools"><button onClick={()=>actions.view('editor')}><Plus/>继续创作</button>
           <button disabled={!site} onClick={()=>open('scene')}><Share2/>分享礁盘</button></div></div>
     </>}
@@ -194,10 +209,10 @@ function Transfer({scene,close}:{scene:boolean,close:()=>void}){
   return <>
     <p>{scene?'完整口令包含生物、署名和位置，朋友可在「导入」中打开。':'粘贴作品口令、链接或礁盘口令。导入礁盘会替换当前礁盘。'}</p>
     <textarea aria-label={scene?'礁盘口令':'导入口令'} value={scene?code:text} readOnly={scene}
-      onChange={e=>update(e.currentTarget.value)} onFocus={e=>{if(scene)e.currentTarget.select()}} rows={5} placeholder="LF1.coral.…"/>
-    {scene?<Button variant="primary" className="wide" onClick={async()=>{
+      onChange={e=>update(e.currentTarget.value)} onFocus={e=>{if(scene)e.currentTarget.select()}} rows={5} placeholder="LF1、LS1 或分享链接"/>
+    {scene?<div className="row"><SceneLinkButton scene={()=>reefScene(get().reef)}/><Button variant="primary" onClick={async()=>{
       try{await navigator.clipboard.writeText(code);toast.success('礁盘口令已复制')}catch{fail('请选中上方口令手动复制')}
-    }}><Copy/>复制礁盘口令</Button>:<div className="row">
+    }}><Copy/>复制礁盘口令</Button></div>:<div className="row">
       <input hidden ref={file} type="file" accept="image/png,image/jpeg,image/webp" onChange={async e=>{
         const f=e.target.files?.[0];e.target.value=''
         if(!f)return
@@ -206,7 +221,7 @@ function Transfer({scene,close}:{scene:boolean,close:()=>void}){
         else fail(result.error)
       }}/>
       <Button onClick={()=>file.current?.click()}><ScanLine/>识别分享卡</Button>
-      <Button variant="primary" onClick={()=>restore(()=>text.includes('~')?actions.importReef(text):actions.restore(readCode(text)))}>还原作品</Button>
+      <Button variant="primary" onClick={()=>restore(()=>actions.importText(text))}>还原作品</Button>
     </div>}
     {error&&<p role="alert">{error}</p>}
   </>
@@ -239,6 +254,9 @@ function App(){
     window.addEventListener('hashchange',restore)
     return ()=>window.removeEventListener('hashchange',restore)
   },[])
+  useEffect(()=>{
+    if((modal==='share'||modal==='scene')&&get().auto&&sea)attempt(()=>actions.time(sea!.time()))
+  },[modal])
   const editor=view==='editor'
   const titles={name:'作品与署名',library:'我的图鉴',cross:'基因拼接',import:'导入配方',scene:'分享共创礁盘'}
   return <>

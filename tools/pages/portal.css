@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color:#193e36;background:#f6f5ee;font:16px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  --serif:Georgia,"Songti SC",STSong,"SimSun",serif;--line:#234e3a29}
+body{margin:0 auto;max-width:1440px;padding:0 clamp(24px,6vw,96px);min-height:100vh;
+  background:radial-gradient(ellipse at 50% 15%,#fffef8,transparent 62%)}
+header,.brand,button,footer,form,.eyebrow,.arrow{display:flex;align-items:center}
+header,form{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.brand{font:bold 26px Georgia,serif;letter-spacing:-1px;gap:9px}
+.brand span{font:600 15px var(--serif);letter-spacing:3px;border-left:1px solid var(--line);margin-left:7px;padding-left:19px}
+svg{stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6;width:18px;height:18px}
+.brand svg{width:40px;height:40px;stroke-width:2.1}
+button{gap:9px;font:inherit;font-size:14px;cursor:pointer;border:0;color:inherit;background:none;padding:10px 0}
+button:hover{color:#a35b37}
+main{max-width:1196px;margin:auto}
+.intro{text-align:center;margin:clamp(44px,7.2vh,90px) 0 clamp(36px,5.5vh,66px)}
+.eyebrow{justify-content:center;font-size:12px;letter-spacing:.23em;color:#955635;gap:16px}
+.eyebrow:before,.eyebrow:after{content:"";width:42px;height:1px;background:#bf8c6199}
+h1,h2,p{margin:0}
+h1{font:600 clamp(40px,4vw,60px)/1.32 var(--serif);letter-spacing:.075em;margin:15px 0}
+p{color:#596e64;font-size:15px;letter-spacing:.025em}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+a{background:#fffef9;border:1px solid #1b473321;border-radius:21px;overflow:hidden;
+  box-shadow:0 6px 20px #273e2b08;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+a:hover,a:focus-visible{transform:translateY(-5px);box-shadow:0 16px 40px #223b2c16}
+:focus-visible{outline:3px solid #a65c31;outline-offset:4px}
+.art{overflow:hidden;background:#eae6d5;aspect-ratio:900/760;position:relative}
+.coral .art{background:#08233a}
+.potion .art{background:#d9e2b7}
+canvas{display:block;width:100%;height:100%;object-fit:cover;transition:transform .75s}
+a:hover canvas{transform:scale(1.04)}
+.caption{padding:25px clamp(18px,2vw,30px) 29px;position:relative}
+small{font:600 11px "Segoe UI",sans-serif;letter-spacing:.19em;color:var(--ink)}
+.flora{--ink:#9b573b}
+.coral{--ink:#286782}
+.potion{--ink:#45764d}
+h2{font:600 29px/1.37 var(--serif);letter-spacing:.065em;margin:6px 0 10px}
+.caption p{font-size:14px;line-height:1.75}
+.arrow{position:absolute;right:24px;top:36px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  font:24px/1 "Segoe UI",sans-serif;justify-content:center;color:var(--ink);transition:background .25s,color .25s}
+a:hover .arrow,a:focus-visible .arrow{background:var(--ink);color:#fff}
+footer{justify-content:center;gap:9px;padding:clamp(32px,6vh,73px) 0;font-size:13px;color:#60736c}
+dialog{width:min(440px,90vw);background:#fffef8;border:none;border-radius:20px;padding:26px 32px 34px;color:inherit}
+dialog::backdrop{background:#0b2c2966;backdrop-filter:blur(4px)}
+form button{font-size:26px;padding:4px 9px}
+h3{font-size:16px;margin:20px 0 5px}
+@media(max-width:960px){
+  body{padding:0 24px}.caption{padding:18px}.arrow{right:14px;width:34px;height:34px;font-size:21px}
+  h2{font-size:24px}.caption p{font-size:13px}
+}
+@media(max-width:740px){
+  body{padding:0 19px}header{height:68px}.brand{font-size:23px}.brand span{display:none}.brand svg{width:34px}
+  .intro{margin:38px auto 30px;max-width:410px}.eyebrow{font-size:11px;gap:10px}.eyebrow:before,.eyebrow:after{width:25px}
+  h1{font-size:clamp(25px,7.9vw,38px);margin:14px 0 12px;letter-spacing:.04em}
+  p{font-size:14px;line-height:1.85}.intro p{max-width:24em;margin:auto;word-break:keep-all}
+  nav{grid-template-columns:1fr;gap:22px;max-width:440px;margin:auto}.art{aspect-ratio:1.33}
+  .caption{padding:16px 22px 21px}.arrow{right:23px;width:40px;height:40px;top:26px}
+  h2{margin:3px 0 5px;font-size:26px}footer{font-size:12px;text-align:center;gap:6px}footer svg{flex:none}
+}
+@media(prefers-reduced-motion:reduce){a,canvas,.arrow{transition:none}a:hover,a:hover canvas{transform:none}}

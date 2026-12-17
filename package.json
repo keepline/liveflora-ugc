@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "pnpm --filter @liveflora/theme-sandbox dev",
     "build": "turbo run build",
+    "build:pages": "node tools/pages/build.mjs",
+    "check:pages": "node tools/pages-check/index.mjs",
     "typecheck": "turbo run typecheck",
     "test": "vitest run",
     "visual": "node tools/visual-check/index.mjs",

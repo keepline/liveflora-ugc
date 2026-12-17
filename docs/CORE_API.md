@@ -54,11 +54,11 @@ const instance = variant(child, 4)
 |---|---|
 | `encodeRecipe(r)`、`decodeRecipe(text)`、`DecodeResult` | 编码得到 LF1 字符串，失败抛错。解码接受口令、完整链接或 hash，返回带 ok 判别字段的结果 |
 | `encodeScene(scene:SceneV1):string`、`decodeScene(input:string):DecodeSceneResult` | 编码得到 LS1，失败抛中文错误。解码接受口令、链接或 hash，返回 `{ok:true,scene}` 或 `{ok:false,error}` |
-| `sceneLink(scene:SceneV1,origin?:string):string` | 生成题材路径下带 `#s=` 的链接，origin 默认取当前页面。大集合可能超出扫码和链接容量 |
+| `sceneLink(scene:SceneV1,origin?:string):string` | 生成带 `#s=` 的链接。省略 origin 时保留当前页面目录。大集合可能超出扫码和链接容量 |
 | `decodeAny(input:string):DecodeAnyResult` | 成功时用 `type` 区分 `{ok:true,type:'recipe',recipe}` 和 `{ok:true,type:'scene',scene}`，失败返回 `{ok:false,error}` |
 | `SceneV1`、`SceneKind`、`SceneInstance`、`SCENE_LIMITS`、`MAX_SCENE_CODE`、`MAX_SCENE_BYTES` | 各用途的题材、最小和最大数量，口令字符上限和解压字节上限。见 [LS1 规范](RECIPE_SPEC.md#ls1-场景与集合) |
 | `crc8(bytes)`、`MAX_CODE`、`MAX_QR_BYTES` | 校验函数、口令字符上限、链接字节上限 |
-| `shareLink(r,origin?)`、`readHash(hash?)`、`writeHash(r)` | 构造同源题材 URL，取出 r 参数或 null，用 replaceState 更新当前 hash |
+| `shareLink(r,origin?)`、`readHash(hash?)`、`writeHash(r)` | 构造当前目录的分享 URL，取出 r 参数或 null，用 replaceState 更新当前 hash |
 | `qrCanvas(link,size=480)` | 异步生成 HTMLCanvasElement，单位为像素 |
 | `scanImage(blob)` | 异步返回 DecodeResult。输入最多 16 MiB，解码后按长边 2400 像素等比取样 |
 | `pngBlob(canvas)`、`shareCard(frame,r,link?)` | 异步返回 PNG Blob。frame 使用本帧快照，分享卡按署名链长度扩展高度 |
@@ -71,6 +71,8 @@ if (result.ok) writeHash(result.recipe)
 else console.warn(result.error)
 const png = await shareCard(engine.snapshot(), r, shareLink(r))
 ```
+
+在浏览器中，省略 origin 的 `shareLink` 和 `sceneLink` 用 `new URL('./', document.baseURI)` 解析应用目录，去掉查询串、文件名和旧 hash。例如在 `/liveflora-ugc/coral/index.html?preview=1` 生成的单株链接保留 `/liveflora-ugc/coral/#r=`。显式提供 origin 时，仍按原合约定位到该源下的 `/<theme>/`。在 Node 环境中请显式传入 origin。
 
 二维码与识别库按需加载。使用同一个作品快照构图和生成链接。错误口令、无效图片与不支持的品类应保留原画面并给出可读提示。
 
@@ -178,7 +180,8 @@ canvas.addEventListener('pointerup', async event => {
 | Workspace | 传 scene 和 controls。桌面使用可拖动分栏，宽度不超过 760px 时使用 Vaul 抽屉 |
 | CreationBar、Action | 传 active 和 onAction。动作是 reroll、brush、plant、remix、cross、share。桌面端分享放在页头，移动端在栏内 |
 | AdvancedPane、PaneValues | 传 values 与 onChange，值在 0–1 内。首次展开时加载 Tweakpane，收起时释放 |
-| SharePanel、SharePanelProps | mode 为 share、import 或 null。传 recipe、onClose、onRestore、capture。capture 同步返回当前帧的 canvas |
+| SharePanel、SharePanelProps | mode 为 share、import 或 null。传 recipe、onClose、onRestore、capture。capture 同步返回当前帧的 canvas。可选 onRestoreScene 接收已由 decodeAny 解码的场景，调用方仍需做题材校验 |
+| SceneLinkButton | scene 回调返回当前 SceneV1。点击后编码并复制当前应用目录的场景链接 |
 | Attribution、Toaster、toast | 署名展示传 lineage。每个根节点挂载一次 Sonner 的 Toaster |
 
 ```tsx

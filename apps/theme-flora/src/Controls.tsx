@@ -1,11 +1,11 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowDownToLine,BookMarked,Check,ChevronDown,Download,Droplets,Flower2,GitFork,Hash,Leaf,Plus,Save,Shuffle,Sprout,Trash2,Upload,Wind} from 'lucide-react'
-import {AdvancedPane,Attribution,Button,Slider,Switch,toast} from '@liveflora/ui-kit'
+import {AdvancedPane,Attribution,Button,SceneLinkButton,Slider,Switch,toast} from '@liveflora/ui-kit'
 import type {Group,RecipeV1} from '@liveflora/core-recipe'
 import {colors,species,topology,fresh,type Kind} from './recipe'
 import {flower} from './painting'
-import {gardenFile,readGarden} from './scene'
-import {addPlant,collect,doRemix,edit,fillBed,menu,message,openWork,removePlant,reroll,safely,set,state,useStudio} from './store'
+import {gardenFile,gardenScene,readGarden} from './scene'
+import {addPlant,changeLight,collect,doRemix,edit,fillBed,light,menu,message,openGarden,openWork,removePlant,reroll,safely,set,state,useStudio} from './store'
 
 export function Sample({recipe}:{recipe:RecipeV1}){
   const host=useRef<HTMLCanvasElement>(null)
@@ -60,11 +60,12 @@ const labels:Record<Group,Record<string,string>>={
 function Parameter({group,id}:{group:Group,id:string}){
   const r=useStudio(s=>s.r)
   const [preview,setPreview]=useState<number>()
-  const value=preview??Math.round(r[group][id]*100)
+  const lighting=useStudio(light)
+  const value=preview??Math.round((group==='daynight'?lighting[id as 'time'|'lamp']:r[group][id])*100)
   const heavy=group==='style'||id==='elasticity'
   function apply(v:number){
     setPreview(undefined)
-    safely(()=>edit({[group]:{...state().r[group],[id]:v/100}},id==='time'?{auto:false}:{}))
+    safely(()=>group==='daynight'?changeLight({[id]:v/100}):edit({[group]:{...state().r[group],[id]:v/100}}))
   }
   return <div className="parameter">
     <span>{labels[group][id]}</span>
@@ -75,13 +76,14 @@ function Parameter({group,id}:{group:Group,id:string}){
   </div>
 }
 export function Lighting(){
-  const {r,auto}=useStudio()
+  const {auto}=useStudio()
+  const {lamp}=useStudio(light)
   return <>
     <Parameter group="daynight" id="time"/>
     <div className="flex items-center justify-between gap-3 setting">
       <label>自动循环<Switch aria-label="自动循环" checked={auto} onCheckedChange={auto=>set({auto})}/></label>
-      <label>夜灯<Switch aria-label="夜灯" checked={r.daynight.lamp>.5}
-        onCheckedChange={v=>safely(()=>edit({daynight:{...r.daynight,lamp:+v}}))}/></label>
+      <label>夜灯<Switch aria-label="夜灯" checked={lamp>.5}
+        onCheckedChange={v=>safely(()=>changeLight({lamp:+v}))}/></label>
     </div>
   </>
 }
@@ -127,25 +129,26 @@ function EditorControls(){
   </>
 }
 
-function saveGarden(){
-  const {plants,r}=state()
-  const data=gardenFile({plants,time:r.daynight.time,lamp:r.daynight.lamp})
+type GardenProps={pause:()=>void}
+function currentGarden(pause:()=>void){
+  if(state().auto)pause()
+  return {plants:state().plants,...state().gardenLight}
+}
+function saveGarden(pause:()=>void){
+  const data=gardenFile(currentGarden(pause))
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}))
-  a.download='花间集-庭院.json';a.click()
+  a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}))
+  a.download='花间集-庭院.ls1';a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
 async function loadGarden(file:File){
   try{
-    if(file.size>128*1024)throw Error('花圃文件过大')
-    const doc=readGarden(await file.text())
-    if(state().plants.length&&!confirm('打开这座庭院将替换当前摆放，继续吗？'))return
-    edit({daynight:{...state().r.daynight,time:doc.time,lamp:doc.lamp}},
-      {plants:doc.plants,selected:0,auto:false,placing:false})
+    if(file.size>256*1024)throw Error('花圃文件过大')
+    openGarden(readGarden(await file.text()))
     toast.success('已打开庭院，点选花株即可采种')
   }catch(e){toast.error(message(e))}
 }
-function GardenControls(){
+function GardenControls({pause}:GardenProps){
   const {r,plants,selected,natural,placing}=useStudio()
   const active=plants[selected]?.recipe
   const file=useRef<HTMLInputElement>(null)
@@ -178,17 +181,18 @@ function GardenControls(){
     <section>
       <h3><ArrowDownToLine/>场景配方</h3>
       <div className="pair">
-        <Button onClick={saveGarden}><Download/>导出花圃</Button>
+        <Button onClick={()=>safely(()=>saveGarden(pause))}><Download/>导出花圃</Button>
         <Button onClick={()=>file.current?.click()}><Upload/>打开花圃</Button>
       </div>
-      <input hidden type="file" accept=".json,application/json" ref={file} onChange={e=>{
+      <SceneLinkButton scene={()=>gardenScene(currentGarden(pause))}/>
+      <input hidden type="file" accept=".ls1,.txt,.json,text/plain,application/json" ref={file} onChange={e=>{
         const f=e.target.files?.[0];e.target.value=''
         if(f)void loadGarden(f)
       }}/>
     </section>
   </div>
 }
-export function Controls(){
+export function Controls({pause}:GardenProps){
   const garden=useStudio(s=>s.garden)
-  return <aside>{garden?<GardenControls/>:<EditorControls/>}</aside>
+  return <aside>{garden?<GardenControls pause={pause}/>:<EditorControls/>}</aside>
 }

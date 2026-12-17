@@ -2,7 +2,7 @@ import { deflateSync, inflateSync } from 'fflate'
 import { z } from 'zod'
 import { MAX_BINARY, NoteSchema, packRecipe, THEMES, unpackRecipe } from '@liveflora/core-recipe'
 import type { RecipeV1 } from '@liveflora/core-recipe'
-import { base64url, fromBase64url } from './encoding.ts'
+import { base64url, fromBase64url, shareDirectory } from './encoding.ts'
 
 export const SCENE_LIMITS = {
   garden:     {theme:'flora',  min:0, max:32},
@@ -123,9 +123,9 @@ export function decodeScene(input:string):DecodeSceneResult {
   }
 }
 
-export function sceneLink(scene:SceneV1, origin = location.origin):string {
+export function sceneLink(scene:SceneV1, origin?:string):string {
   const code = encodeScene(scene)
-  const link = new URL('/' + scene.theme + '/',origin)
+  const link = shareDirectory(scene.theme,origin)
   link.hash = 's=' + code
   return link.href
 }

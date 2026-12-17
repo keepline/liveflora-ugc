@@ -2,9 +2,9 @@ import {useEffect,useRef,useState} from 'react'
 import {BookOpen,Copy,Dna,Download,ScanLine,X} from 'lucide-react'
 import {recipeId,type RecipeV1} from '@liveflora/core-recipe'
 import {scanImage} from '@liveflora/core-share'
-import {Attribution,Button,Dialog,DialogContent,SharePanel,toast} from '@liveflora/ui-kit'
+import {Attribution,Button,Dialog,DialogContent,SceneLinkButton,SharePanel,toast} from '@liveflora/ui-kit'
 import {adopt,crossWith,openEntry,record,removePlant,restoreText,safely,set,useLab} from './store'
-import {collection,generate,rarity,type Entry} from './species'
+import {collection,collectionScene,generate,rarity,type Entry} from './species'
 import {plant,mound} from './botany'
 import {center,face,jelly,pigment} from './spirit'
 
@@ -91,13 +91,17 @@ function CrossForm(){
   </>
 }
 function Bundle({kind,items}:{kind:'温室'|'图鉴';items:Entry[]}){
-  const code=collection(kind,items,useLab(x=>x.gardenTime))
+  const time=useLab(x=>x.gardenTime)
+  let code='',error=''
+  try{code=collection(kind,items,time)}catch{error='集合含无效描述或配方，请检查后重试'}
   return <>
     <p className="muted">{items.length} 个物种 · {kind==='温室'?'按顺序摆放，空位用自然变体补齐':'包含描述与署名链'}。可在「领养」中导入。</p>
+    {error&&<p role="alert">{error}</p>}
     <textarea aria-label={kind+'口令'} value={code} readOnly onFocus={e=>e.target.select()}/>
-    <Button variant="primary" onClick={async()=>{
+    <div className="lf-row"><SceneLinkButton scene={()=>collectionScene(kind,items,time)}/>
+    <Button disabled={!code} variant="primary" onClick={async()=>{
       try{await navigator.clipboard.writeText(code);toast.success('口令已复制')}catch{toast.error('请手动选中口令复制')}
-    }}><Copy/>复制{kind}口令</Button>
+    }}><Copy/>复制{kind}口令</Button></div>
     {kind==='温室'&&<div className="parents">{items.map((e,i)=><div key={i}><Portrait recipe={e.recipe}/><span>{e.recipe.lineage.name}</span>
       <Button aria-label="移出温室" onClick={()=>safely(()=>{removePlant(i);if(items.length===1)set({modal:null})})}><X/></Button>
     </div>)}</div>}

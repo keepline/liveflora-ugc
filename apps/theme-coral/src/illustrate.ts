@@ -1,6 +1,6 @@
 import { createRng } from '@liveflora/core-rng'
 import type { Rng } from '@liveflora/core-rng'
-import type { Work, Anatomy, Coral, Jelly } from './genes'
+import type { Work, Anatomy, Coral, Jelly, Anemone, Grass } from './genes'
 import type { Stroke } from '@liveflora/core-recipe'
 
 type Pen=CanvasRenderingContext2D
@@ -199,11 +199,104 @@ function coral(c:Pen,body:Coral,p:string[],rng:Rng){
   c.restore()
 }
 
+function anemone(c:Pen,body:Anemone,p:string[],rng:Rng){
+  const [coral,rose,violet,mint,pearl,gold]=p
+  const R=body.radius,Y=473
+  const oval=(x:number,y:number,w:number,h:number,fill:string|CanvasGradient,alpha:number)=>{
+    c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fillStyle=fill;c.globalAlpha=alpha;c.fill()
+  }
+  // Pedal disc and fluted column, drawn behind the two whorls of tentacles.
+  const foot=gradient(c.createLinearGradient(310,0,690,0),[violet,rose,pearl,coral,violet])
+  const edge=points(160,t=>{
+    const a=t*tau,r=1+.046*sin(9*a)+.028*sin(17*a)
+    return [500+190*r*cos(a),815+45*r*sin(a)]
+  })
+  path(c,edge);c.fillStyle=foot;c.globalAlpha=.91;c.fill()
+  trace(c,edge,pearl,.66,2)
+  const side=(t:number,d:number):Point=>[500+d*(R+28+sin(t*PI)*-48+sin(4*t+1)*13+t*(144-R)),Y+347*t]
+  const base=points(48,t=>[500-cos(t*PI)*(144+28+sin(5)*13),820+sin(t*PI)*29])
+  path(c,[...points(45,t=>side(t,-1)),...base,...points(45,t=>side(1-t,1))])
+  c.fillStyle=gradient(c.createLinearGradient(0,Y,0,836),['#241850',violet,rose,violet])
+  c.globalAlpha=.94;c.fill()
+  for(let i=-16;i<=16;i++){
+    const d=sin(i*PI/32)
+    const rib=points(48,t=>{
+      const [x,y]=side(t,d)
+      return [x+sin(7*t+d*3)*8,y+cos(i*PI/32)*t*29]
+    })
+    trace(c,rib,i%2?rose:mint,.25,7)
+    trace(c,rib,i%3?pearl:coral,.62,1.8)
+    for(let k=19;k<48;k+=5)dot(c,...rib[k],rng.range(1.2,3.2),pearl,.66)
+  }
+  trace(c,base,rose,.6,7)
+  trace(c,base,pearl,.53,1.9)
+  // Project each ring onto an ellipse. Rear tentacles reach high, front ones drape over the lip.
+  const tentacle=(arm:Anemone['arms'][number])=>{
+    const {angle,span,lift,curl,thickness,inner}=arm
+    const a=cos(angle),b=sin(angle),rear=b<0
+    const tip=rng.pick([pearl,coral,gold,mint]),ink=inner?rose:coral
+    const rail=(t:number):Point=>{
+      const rad=(inner?R*.72:R*.94)*(1-t)+span*(inner?.74:1)*t
+      const bend=curl*(sin(t*PI*1.85)*.54+sin(t*PI)*.43)
+      return [500+a*rad-b*bend,
+        Y+b*rad*(.54+.11*t)-lift*t*(rear?1.05:.23)-sin(t*PI)*(.52*lift+23)+a*bend*.72]
+    }
+    const arc=points(44,rail),[x,y]=arc.at(-1)!
+    const w=thickness*(inner?.72:1)
+    const shade=gradient(c.createLinearGradient(...arc[0],x,y),[violet,rose,ink,tip])
+    trace(c,arc,violet,.38,w*1.36)
+    trace(c,arc,shade,.94,w)
+    trace(c,arc.map(([u,v])=>[u-w*.16,v-w*.18]),pearl,.4,w*.3)
+    trace(c,arc.map(([u,v])=>[u-w*.24,v-w*.24]),white,.68,1.4)
+    for(let i=9;i<43;i+=4+body.pattern){
+      const [u,v]=arc[i]
+      dot(c,u+rng.range(-5,5),v+rng.range(-4,4),rng.range(1,3),white,.85)
+    }
+    halo(c,x,y,w*1.65,tip,.65)
+    dot(c,x,y,w*.62,tip,.92);dot(c,x-w*.18,y-w*.22,w*.21,white,.94)
+  }
+  const ordered=body.arms.slice().sort((a,b)=>sin(a.angle)-sin(b.angle))
+  for(const arm of ordered)if(sin(arm.angle)<0)tentacle(arm)
+  oval(500,Y,R*1.11,R*.61,rose,.9)
+  for(const arm of ordered)if(sin(arm.angle)>=0)tentacle(arm)
+  c.save();c.translate(500,Y);c.scale(1,.56)
+  oval(0,0,R*.82,R*.82,gradient(c.createRadialGradient(0,0,0,0,0,R*.82),
+    ['#2C163F',violet,rose,coral,pearl]),.98)
+  for(let i=0;i<94;i++){
+    const a=i/94*tau
+    const ray=points(16,t=>[(.22+t*.6)*R*cos(a+t*.1),(.22+t*.6)*R*sin(a+t*.1)])
+    trace(c,ray,i%3?pearl:violet,.68,i%3?1.7:4)
+    if(i%2===0)dot(c,...ray[14],2.7,white,.95)
+  }
+  oval(0,0,R*.34,R*.23,gold,.95);oval(0,0,R*.25,R*.16,'#482651',.96)
+  trace(c,[[-R*.19,1],[0,-2],[R*.19,1]],rose,.7,4)
+  c.restore()
+}
+
+function seagrass(c:Pen,body:Grass,color:string){
+  const wash=gradient(c.createLinearGradient(0,886,0,120),['#085462',color+'AE',color,'#E5FFF1'])
+  for(const {spread,height,bend,width} of body.leaves){
+    const rail=(t:number,edge:number):Point=>{
+      const w=width*pow(1-t,.6)*(.4+.86*sin(t*PI))
+      return [500+spread*(.11+.89*t**1.4)+sin(t*7+spread*.01)*bend*t+edge*w,886-t*height]
+    }
+    const left=points(54,t=>rail(t,-1)),right=points(54,t=>rail(t,1))
+    path(c,[...left,...right.slice().reverse()])
+    c.fillStyle=wash;c.globalAlpha=.82;c.fill()
+    trace(c,left,color,.91,3)
+    trace(c,right,white,.5,1.7)
+    trace(c,points(54,t=>rail(t,0)),white,.45,2.4)
+    for(let i=26;i<54;i+=6)dot(c,...left[i],2.8,white,.83)
+  }
+}
+
 // Artwork is generated once per distinct genotype and shared by all of its meshes.
 export function illustrate(r:Work,body:Anatomy,resolution:number) {
   const c=surface(resolution,resolution,resolution>512),rng=createRng(r.seed).fork('style').fork('wash')
   c.scale(resolution/1000,resolution/1000);c.lineCap='round';c.lineJoin='round'
   if(body.kind==='jelly')jellyfish(c,body,r.palette,rng)
+  else if(body.kind==='anemone')anemone(c,body,r.palette,rng)
+  else if(body.kind==='seagrass')seagrass(c,body,r.palette[0])
   else coral(c,body,r.palette,rng)
   c.globalAlpha=1
   return c.canvas

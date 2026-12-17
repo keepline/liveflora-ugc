@@ -5,7 +5,8 @@ import {Controls,Palette} from './Controls'
 import { Dialogs } from './Dialogs'
 import {activate,mount} from './stage'
 import {species,type Kind} from './recipe'
-import {addPlant,doRemix,edit,menu,openWork,redo,reroll,safely,set,state,switchView,undo,useStudio} from './store'
+import {addPlant,changeLight,doRemix,light,menu,openGarden,openWork,redo,reroll,safely,set,state,switchView,undo,useStudio} from './store'
+import {gardenFromScene} from './scene'
 import type {RecipeV1} from '@liveflora/core-recipe'
 
 let stage:Awaited<ReturnType<typeof mount>>|undefined
@@ -49,13 +50,13 @@ function Header(){
 }
 const times=[.28,.5,.725,0]
 function SkyTools(){
-  const {r,auto}=useStudio()
-  const t=r.daynight.time
+  const {auto}=useStudio()
+  const t=useStudio(light).time
   const active=t<.18||t>.815?3:t<.38?0:t<.64?1:2
   const Icon=[CloudSun,Sun,Sunset,Moon][active]
   return <div className="times rail">
     <Icon/>{['晨','昼','暮','夜'].map((v,i)=><button key={v} aria-pressed={!auto&&active===i}
-      onClick={()=>safely(()=>edit({daynight:{...r.daynight,time:times[i]}},{auto:false}))}>{v}</button>)}
+      onClick={()=>safely(()=>changeLight({time:times[i]}))}>{v}</button>)}
     <button aria-label={auto?'暂停昼夜':'播放昼夜'} onClick={()=>auto?stage?.stopAuto():set({auto:true})}>{auto?<Pause/>:<Play/>}</button>
   </div>
 }
@@ -87,6 +88,7 @@ function Dock(){
 function Scene(){
   const ref=useRef<HTMLCanvasElement>(null)
   const {r,garden,tool,placing,auto}=useStudio()
+  const {time}=useStudio(light)
   const [error,fail]=useState('')
   useEffect(()=>{
     let alive=true
@@ -97,7 +99,7 @@ function Scene(){
     }).catch(e=>{fail(e.message);console.error(e)})
     return ()=>{alive=false;stage?.destroy();stage=undefined}
   },[])
-  return <main className={(!auto&&(r.daynight.time<.245||r.daynight.time>.766)?'night ':'')+(garden?'yard':'')}>
+  return <main className={(!auto&&(time<.245||time>.766)?'night ':'')+(garden?'yard':'')}>
     <div className="viewport"><canvas aria-label={garden?'庭院':'点染画布'} tabIndex={0} ref={ref}
       style={{cursor:garden?placing?'crosshair':'pointer':tool==='ink'?'crosshair':'grab'}}/></div>
     {error&&<p role="alert">画布初始化失败，{error}</p>}
@@ -120,10 +122,10 @@ export function App(){
   return <>
     <Header/>
     <div className="studio">
-      <Workspace key={garden&&matchMedia('(max-width:760px)').matches?'garden':'studio'} scene={<Scene/>} controls={<Controls/>}/>
+      <Workspace key={garden&&matchMedia('(max-width:760px)').matches?'garden':'studio'} scene={<Scene/>} controls={<Controls pause={()=>stage?.stopAuto()}/>}/>
     </div>
     <SharePanel mode={mode==='share'||mode==='import'?mode:null} recipe={r} onClose={()=>menu(null)}
-      onRestore={r=>openWork(r,true)} capture={()=>{
+      onRestore={r=>openWork(r,true)} onRestoreScene={scene=>openGarden(gardenFromScene(scene))} capture={()=>{
         if(!stage||state().garden)throw Error('正在准备花笺，请稍后重试')
         return stage.capture()
       }}/>

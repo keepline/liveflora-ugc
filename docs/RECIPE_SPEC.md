@@ -38,18 +38,18 @@
 
 ```text
 LF1.<theme>.<payload>.<crc8>
-https://<host>/<theme>/#r=<code>
+https://<host>/<project-path>/<theme>/#r=<code>
 ```
 
 payload 为 `base64url(deflateRaw(packRecipe(canonical(recipe))))`，使用 fflate level 9，去掉等号填充。校验覆盖前三段及其间的两个点，按 UTF-8 逐字节计算 CRC-8，初值 0，多项式 0x07，不反射，最终异或 0。输出两位小写十六进制。测试向量 `123456789` 得 `f4`。CRC 用于发现传输损坏，不能证明作品来源。
 
-二维码采用 byte 模式、M 容错、4 模块静区，内容为完整链接。导入先取 hash 或原始口令，再校验格式、长度和 CRC，限定解压输出，检查内外题材相同，并重新验证 schema。错误用 `{ok:false,error}` 返回。分享面板直接显示原因，当前作品保持不变。
+`<project-path>/` 代表可选的部署前缀。浏览器默认使用当前页面目录，开发时可直接位于站点根目录。二维码采用 byte 模式、M 容错、4 模块静区，内容为完整链接。导入先取 hash 或原始口令，再校验格式、长度和 CRC，限定解压输出，检查内外题材相同，并重新验证 schema。错误用 `{ok:false,error}` 返回。分享面板直接显示原因，当前作品保持不变。
 
 ## LS1 场景与集合
 
 ```text
 LS1.<payload>.<crc32>
-https://<host>/<theme>/#s=<code>
+https://<host>/<project-path>/<theme>/#s=<code>
 ```
 
 场景使用独立版本。公开对象 `SceneV1` 必含 `v:1`、`kind`、`theme`、`recipes:RecipeV1[]` 和 `instances:SceneInstance[]`，可选 `time`、`lamp`（均为 [0,1]）和 `note`（同作品短描述）。各层对象拒绝未知字段。时间和位置直接以 JSON 数值保存，不按单株笔迹量化。

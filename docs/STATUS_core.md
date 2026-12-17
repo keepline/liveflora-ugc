@@ -70,3 +70,39 @@ Playwright 1.66.0，系统 Chrome 159.0.8154.60，NVIDIA GeForce RTX 4090。桌�
 浏览器通过点击解锁。2 kHz 哼鸣重复启动前后峰值均约 0.065，启用 100 Hz 低通后约 0.000162。环境声、bubble 和事件 hum 均测到非零输出。停止环境声及静音后均为 0，销毁后上下文为 closed。该检查未评价主观听感。
 
 开发中曾因将 Zod 字符上限误按 UTF-16 码元计算导致一项测试失败，已依据锁定版本的码点行为修正。音频 mock 测试的一处隐式 any 已补类型。额外的旧版对比脚本最初无法解析虚拟入口，改用本地文件入口后通过。构建仍提示依赖的 `use client` 指令及超过 500 kB 的压缩前分块。任务 A 未执行题材迁移、整站视觉验收、帧率、包体预算、实体扫码或手机真机测试。
+
+## Phase 2 集成与发布
+
+2026-12-17，任务 B。接手时工作区干净，HEAD 已为任务 A 的 `a6cc3d6`，本地 `core-v1` 指向 `764dff4`。沿用已安装的 Node 24.12.0、pnpm 10.28.2 和仓库依赖。未安装新包或修改锁文件，未提交、推送、创建远端或部署。
+
+三套题材均通过 core-share 交换 LS1，旧格式只保留读取路径。花圃独立保存光照，礁盘新增海葵和可编辑海草，图鉴与温室支持描述和顺序。潮光和灵芽的声音使用共享 AudioEngine。单株和场景默认根据 `document.baseURI` 的目录生成链接，显式 origin 的行为见 [CORE_API](CORE_API.md)。
+
+[构建脚本](../tools/pages/build.mjs) 使用 Vite 和相对路径生成 `dist-pages/`，入口、三个题材子目录及 `.nojekyll` 可作为项目站点的静态发布内容。[门户](../tools/pages/index.html) 在浏览器内调用题材绘图代码，没有加载验收图片。目标地址为 [LiveFlora](https://keepline.github.io/liveflora-ugc/)，本次仅验证本地构建。
+
+### 完整重跑
+
+Windows PowerShell，`TURBO_FORCE=true`、`LF_BROWSER=chrome`。命令记录在 `.local/phase2/integration-commands.txt` 和 `integration-extra.txt`，同目录保留各步骤的 `integration-*.log`。
+
+| 命令 | 退出码 | 结果 |
+|---|---:|---|
+| `pnpm typecheck` | 0 | 11/11 项目，零缓存命中 |
+| `pnpm build` | 0 | 4/4 应用，零缓存命中，含 sandbox |
+| `pnpm test` | 0 | 10 文件、56 项，包含兼容、校验、拓扑、场景、音频节点模拟 |
+| `pnpm build:pages` | 0 | 根入口与三套子应用构建完成 |
+| `pnpm check:pages` | 0 | [Playwright 脚本](../tools/pages-check/index.mjs) 与 [交互流程](../tools/pages-check/flows.mjs)，154 次请求，无 404、控制台错误、页面异常或警告，服务已关闭 |
+| `node .local/phase2/integration-compare-lf1.mjs` | 0 | 直接读取 core-v1 标签，三题材各 100 份无 note 样本双向解码，字节、LF1 与 ID 逐项一致。结果在 `integration-compare-lf1.json` |
+
+### 浏览器和产物
+
+Chrome 159.0.8154.60 无头模式，1440 × 900。预览挂载于 `/liveflora-ugc/`，严格按文件响应，没有根路径别名或 SPA 回退。三套编辑器在带查询串的页面打开分享，读取剪贴板链接、口令，使用 jsQR 识别面板及下载 PNG 中的二维码，结果均为对应应用目录加 `#r=` 和完整 LF1。分别用新上下文重开并核对。四类场景的 `#s=` 链接也在新上下文还原。扫描 51 份 JS / HTML，回环地址匹配数为 0。
+
+| 页面 | HTML、CSS、JS 合计 gzip 字节 | 单体 WebGL 帧率 | 画布取样颜色数 |
+|---|---:|---:|---:|
+| 门户 | 109629 | 静态程序化绘制 | 三幅均超过 3500 |
+| 花间集 | 436512 | 165.2 fps | 7173 |
+| 潮光工坊 | 438501 | 165.5 fps | 7867 |
+| 灵芽工坊 | 486365 | 165.1 fps | 15419 |
+
+全量文件分别 gzip level 9 后相加，包含动态分块。帧率为每个编辑器约 1.6 秒的 Pixi ticker 短采样，不能推算多实例或手机性能。实测数据在 `.local/phase2/pages.json`、`fps.json`、`size.json`。已逐张查看 `screenshots/` 中的 8 张截图，包括桌面及 390 × 844 模拟宽度的门户、三个编辑器、分享面板、海葵与双丛海草礁盘。初版海葵底座压到操作提示，调整位置后复查已分离。
+
+Vite 仍有第三方 `use client` 指令和压缩前大分块警告。未验证 GitHub 线上站点、手机真机、实体扫码、主观听感或本轮 WebGPU 表现。Git 差异与新增文件见本机 `.local/phase2/integration-diff.txt`，未跟踪文件单列。

@@ -1,8 +1,8 @@
 import {create} from 'zustand'
 import {canonical,recipeId,remix,type RecipeV1,type Stroke} from '@liveflora/core-recipe'
-import {readHash,writeHash} from '@liveflora/core-share'
+import {decodeAny,writeHash} from '@liveflora/core-share'
 import {toast} from '@liveflora/ui-kit'
-import {breed,invent,randomSeed,readCollection,readRecipe,validate,type Entry} from './species'
+import {breed,collectionFromScene,invent,randomSeed,readCollection,validate,type Entry} from './species'
 
 export type Page='创作台'|'世界图鉴'|'林间温室'
 export type Modal='edit'|'import'|'cross'|'share'|'图鉴'|'温室'|null
@@ -82,7 +82,7 @@ export function undo(reverse=false){
 export function record(name:string,note:string,author:string){
   const {draft,book,garden}=get(),r=draft.recipe
   if(!name.trim()||!author.trim())throw new Error('请填写名称和署名')
-  const recipe=canonical({...r,lineage:{...r.lineage,name:name.trim(),author:author.trim()}})
+  const recipe=canonical({...r,lineage:{...r.lineage,name:name.trim(),author:author.trim(),note:note.trim()||undefined}})
   const entry={...draft,recipe,note:note.trim()}
   const same=(e:Entry)=>recipeId(e.recipe)===recipeId(r)
   persist({draft:entry,author:author.trim(),book:insert(book.filter(e=>!same(e)),entry),
@@ -117,23 +117,28 @@ export function crossWith(b:Entry){
 }
 export function adopt(recipe:RecipeV1){
   const {book}=get()
-  const entry=book.find(e=>recipeId(e.recipe)===recipeId(recipe))??{recipe:validate(recipe),note:'',origin:'领养' as const}
+  const entry=book.find(e=>recipeId(e.recipe)===recipeId(recipe))??{recipe:validate(recipe),note:recipe.lineage.note??'',origin:'领养' as const}
   openEntry(entry,{book:insert(book,entry)})
   writeHash(recipe)
 }
-export function restoreText(text:string){
-  if(text.trim().startsWith('{')){
-    const {entries,kind,time}=readCollection(text)
-    const {book}=get()
-    const merged=insert(entries,...book)
-    persist({book:merged,...(kind==='温室'?{garden:entries,gardenTime:time,page:'林间温室' as const}:{page:'世界图鉴' as const}),auto:false,modal:null})
-    toast.success('已导入'+entries.length+' 个物种')
-  }else{
-    adopt(readRecipe(text))
-    toast.success('已领养到图鉴')
+export function restoreText(text:string,fromLink=false){
+  const legacy=text.trimStart().startsWith('{')
+  const decoded=legacy?null:decodeAny(text)
+  if(decoded&&!decoded.ok)throw new Error(decoded.error)
+  if(decoded?.type==='recipe'){
+    adopt(decoded.recipe)
+    if(!fromLink)toast.success('已领养到图鉴')
+    return
   }
+  const {entries,kind,time}=decoded?collectionFromScene(decoded.scene):readCollection(text)
+  const {book,garden}=get()
+  if(fromLink&&kind==='温室'&&garden.length&&!confirm('打开分享链接将替换温室摆放，继续吗？'))return
+  // Keep the owner's notes and attribution when a link contains an already saved work.
+  const local=new Map(book.map(e=>[recipeId(e.recipe),e]))
+  const merged=insert(book,...entries.map(e=>local.get(recipeId(e.recipe))??e))
+  persist({book:merged,...(kind==='温室'?{garden:entries,gardenTime:time,page:'林间温室' as const}:{page:'世界图鉴' as const}),auto:false,modal:null})
+  toast.success('已导入'+entries.length+' 个物种')
 }
 export function restoreHash(){
-  const hash=readHash()
-  if(hash)safely(()=>adopt(readRecipe(hash)))
+  if(location.hash)safely(()=>restoreText(location.hash,true))
 }

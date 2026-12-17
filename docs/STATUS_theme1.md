@@ -83,3 +83,9 @@ fatal: Unable to create 'D:/AI/liveflora-ugc/.git/worktrees/flora/index.lock': P
 ```
 
 新增文件尚未进入索引。[Git 完整清单](../apps/theme-flora/artifacts/git.txt)另含 git status --short --untracked-files=all、范围检查和逐文件补充统计。源代码、测试、快照和验收产物均在 apps/theme-flora/，另有本状态文件和 CORE_REQUESTS_theme1.md。未改其他应用、共享包、根配置或锁文件。
+
+## Phase 2 接入 · 2026-12-17
+
+[花圃](../apps/theme-flora/src/scene.ts) 的缓存、下载文件与场景链接统一使用 LS1 garden。一株作品可有多个实例，`instance` 映射到 `variant`，原貌 null 与种子 0 分开保存。昼夜和夜灯独立于编辑器草稿，暂停循环时记录实际时刻。仍可读取旧 `flora-garden-1` JSON 文件和缓存。打开整园前先校验题材与全部作品，已有摆放时提示替换。
+
+[整站验证](STATUS_core.md#phase-2-集成与发布) 中的类型检查、构建、测试及 Pages 检查均退出 0。Playwright 导出两株共用一个配方的花圃，删除一株后重读下载文件，再通过新上下文链接和导入面板还原。另用旧 JSON 文件和旧缓存验证种子 0、时刻 0.721、灯光 0.33，刷新仍保留。单株二维码、下载卡和复制链接均指向 `/liveflora-ugc/flora/`。本机证据在 `.local/phase2/garden.ls1`、`screenshots/flora-pages.png` 和 `pages.json`。

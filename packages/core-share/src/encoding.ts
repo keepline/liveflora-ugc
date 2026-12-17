@@ -1,3 +1,9 @@
+// Browsers resolve the current app directory, including any project prefix.
+// Explicit origins keep the original /<theme>/ contract for existing callers.
+export function shareDirectory(theme:string,origin?:string) {
+  return origin === undefined ? new URL('./',document.baseURI) : new URL('/'+theme+'/',origin)
+}
+
 export function base64url(data:Uint8Array):string {
   // A full collection can exceed the engine's argument limit.
   let binary = ''

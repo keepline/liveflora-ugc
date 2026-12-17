@@ -25,7 +25,7 @@ const cols=13, rows=33
 const {sin,cos,PI}=Math
 export class Creature implements ThemePlugin<Anatomy> {
   readonly id='coral'
-  readonly species=['jelly','branch']
+  readonly species=['jelly','branch','anemone','seagrass']
   readonly audioMap=sounds
   readonly hybridRules=hybridRules
   readonly generateTopology=grow
@@ -50,6 +50,7 @@ export class Creature implements ThemePlugin<Anatomy> {
     const rng=createRng(seed??work.seed).fork('variant')
     this.phase=seed===undefined?0:rng.float()*PI*2
     this.heading=seed===undefined?(work.species==='jelly'?.13:0):rng.range(-.38,.38)
+    if(work.species==='anemone'||work.species==='seagrass')this.heading*=.24
     this.speed=rng.range(1.44,2.22)
     this.strokeList=work.strokes.slice()
     if(seed!==undefined){
@@ -99,7 +100,7 @@ export class Creature implements ThemePlugin<Anatomy> {
       this.fresh=Math.min(1,this.fresh+dt*1.24)
       this.recolor()
     }
-    const jelly=this.work.species==='jelly'
+    const {species}=this.work,jelly=species==='jelly'
     const flow=field.sample(this.fieldX,this.fieldY),elastic=.35+this.work.physics.spring*1.32
     const t=this.time+=dt, angle=t*this.speed+this.phase
     this.pulse=Math.max(0,sin(angle))**2
@@ -117,6 +118,15 @@ export class Creature implements ThemePlugin<Anatomy> {
           const wave=sin(angle*1.26-trail*6+x*5)*elastic
           buffer.data[i]=1000*x+bell*dx*84*(.28-this.pulse)+trail*(tail*65+wave*36)+sway*14
           buffer.data[i+1]=1000*y+impulse*(1-.78*trail)+sin(angle-trail*5)*trail*17+bell*(y-.34)*this.pulse*67
+        }else if(species==='seagrass'){
+          const tip=Math.max(0,1-y/.886)
+          buffer.data[i]=1000*x+tip*tip*(tail*115+sin(angle-y*6+x*8)*44*elastic)
+          buffer.data[i+1]=1000*y+tip*(cos(angle+x*9)*13+flow.y*12)
+        }else if(species==='anemone'){
+          const rim=Math.min(1,Math.hypot(dx*2.8,(y-.47)*3.7))*Math.min(1,pull*3.6)
+          const wave=sin(angle+x*12-y*7)
+          buffer.data[i]=1000*x+pull*sway*41+rim*(tail*16+wave*18*elastic)
+          buffer.data[i+1]=1000*y+rim*(cos(angle+x*9+y*11)*13*elastic+flow.y*11)+pull*impulse*.32
         }else{
           buffer.data[i]=1000*x+pull*pull*(sway*33+sin(t*1.81+x*8+this.phase)*17*elastic)
           buffer.data[i+1]=1000*y+pull*(sin(t+x*10+this.phase)*7+flow.y*6)

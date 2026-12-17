@@ -1,10 +1,9 @@
 import { create } from 'zustand'
 import { toast } from '@liveflora/ui-kit'
 import { recipeId, quantize } from '@liveflora/core-recipe'
-import { decodeRecipe, readHash } from '@liveflora/core-share'
-import { checked, createWork, forkWork, randomSeed, splice } from './genes'
+import { checked, checkedSite, createGrass, createWork, forkWork, randomSeed, splice } from './genes'
 import type { Kind,Work } from './genes'
-import { normalReef, populate, parseReef, reefCode } from './reef'
+import { populate, parseReef, readTransfer, reefCode } from './reef'
 import type { Reef } from './reef'
 
 export type View='editor'|'reef'
@@ -58,8 +57,7 @@ function change(patch:Partial<Work>,extra:Partial<Data>={}){
   leaveLink()
   set({work:r,imported:false,...extra})
 }
-function updateReef(next:Reef,selected=get().selected){
-  const reef=normalReef(next)
+function updateReef(reef:Reef,selected=get().selected){
   if(reef.sites.length)reefCode(reef)
   set({reef,selected:Math.max(0,Math.min(selected,reef.sites.length-1))})
 }
@@ -105,6 +103,17 @@ export const actions={
     set({view:'reef',library:archive(work),auto:false})
     toast.success('已种入礁盘，可拖动调整位置')
   },
+  addGrass(){
+    const {reef,author}=get()
+    updateReef(populate(reef,createGrass(randomSeed(),author)),reef.sites.length)
+  },
+  grass(patch:{density?:number,curl?:number,color?:string}){
+    const {reef,selected}=get(),site=reef.sites[selected]
+    if(site?.work.species!=='seagrass')return
+    const {color,...topology}=patch,r=site.work
+    const work=checkedSite({...r,topology:{...r.topology,...topology},palette:color?[color]:r.palette})
+    updateReef({...reef,sites:reef.sites.map((s,i)=>i===selected?{...s,work}:s)})
+  },
   fill(){
     const {reef,selected,work}=get()
     if(reef.sites.length>=20)return
@@ -119,16 +128,14 @@ export const actions={
     updateReef({...reef,sites:reef.sites.map((s,i)=>i===index?{...s,...patch}:s)},index)
   },
   restore(r:Work){show(r,true,true)},
-  importReef(code:string){
-    const reef=parseReef(code)
-    leaveLink();set({reef,selected:0,view:'reef',auto:false})
+  importText(text:string,fromLink=false){
+    const result=readTransfer(text)
+    if('sites' in result){
+      if(fromLink&&get().reef.sites.length&&!confirm('打开分享链接将替换当前礁盘，继续吗？'))return
+      leaveLink()
+      set({reef:result,selected:0,view:'reef',auto:false})
+    }else if(fromLink)set({work:result,view:'editor',imported:true,library:archive(result),auto:false,redo:[],color:0})
+    else show(result,true,true)
   },
-  hash(){
-    if(!readHash())return
-    const result=decodeRecipe(location.hash)
-    if(!result.ok)throw new Error(result.error)
-    const work=checked(result.recipe)
-    set({work,view:'editor',imported:true,library:archive(work),auto:false,redo:[],color:0})
-  },
-
+  hash(){if(location.hash)actions.importText(location.hash,true)},
 }

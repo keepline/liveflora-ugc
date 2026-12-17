@@ -1,13 +1,14 @@
 import {create} from 'zustand'
 import {canonical, recipeId, remix, type RecipeV1,type Stroke} from '@liveflora/core-recipe'
-import {decodeRecipe,encodeRecipe,readHash,writeHash} from '@liveflora/core-share'
+import {decodeAny,decodeRecipe,encodeRecipe,readHash,writeHash} from '@liveflora/core-share'
 import {toast} from '@liveflora/ui-kit'
 import {checked,fresh,randomSeed, type Kind} from './recipe'
-import {bed,capacity,gardenFile,plant,readGarden,type Plant} from './scene'
+import {bed,capacity,gardenFile,gardenFromScene,plant,readGarden,type Garden,type Plant} from './scene'
 
 type Menu='save'|'cross'|'share'|'import'|'library'|null
 type State={
   r:RecipeV1, library:RecipeV1[], plants:Plant[], garden:boolean, menu:Menu, author:string,
+  gardenLight:{time:number,lamp:number},
   tool:'wind'|'ink', color:number, natural:boolean, auto:boolean, sound:boolean,
   future:Stroke[], selected:number, placing:boolean, visitor:boolean
 }
@@ -31,9 +32,10 @@ function parse(text:string) {
 }
 const author=read('author')||'花间客'
 const initial=cached('draft',parse,fresh('hydrangea',3721,author))
+const saved=cached<Garden>('garden',readGarden,{plants:[],time:initial.daynight.time,lamp:initial.daynight.lamp})
 export const useStudio=create<State>(()=>({
   r:initial,library:cached<RecipeV1[]>('library',s=>JSON.parse(s).map(parse),[]),
-  plants:cached<Plant[]>('garden',s=>readGarden(s).plants,[]),author,menu:null,garden:false,
+  plants:saved.plants,gardenLight:{time:saved.time,lamp:saved.lamp},author,menu:null,garden:false,
   tool:'ink',color:1,natural:true,auto:false,sound:true,future:[],selected:0,placing:false,visitor:false,
 }))
 export const set=useStudio.setState
@@ -53,18 +55,35 @@ export function openWork(r:RecipeV1,visitor=false) {
   set({r,visitor,menu:null,garden:false,placing:false,tool:'ink',future:[],auto:false})
   writeHash(r)
 }
+export const light=(s:State)=>s.garden?s.gardenLight:s.r.daynight
+export function changeLight(patch:{time?:number,lamp?:number}) {
+  const s=state(),extra=patch.time===undefined?{}:{auto:false}
+  if(s.garden)set({gardenLight:{...s.gardenLight,...patch},...extra})
+  else edit({daynight:{...s.r.daynight,...patch}},extra)
+}
+export function openGarden({plants,time,lamp}:Garden) {
+  if(state().plants.length&&!confirm('打开这座庭院将替换当前摆放，继续吗？'))throw Error('已取消打开庭院')
+  history.replaceState(history.state,'',location.pathname+location.search)
+  set({plants,gardenLight:{time,lamp},garden:true,selected:0,auto:false,placing:false,menu:null})
+}
 function restoreHash(){
-  const code=readHash()
-  if(code) safely(()=>openWork(parse(code),true))
+  if(!location.hash)return
+  safely(()=>{
+    const result=decodeAny(location.hash)
+    if(!result.ok)throw Error(result.error)
+    if(result.type==='scene')openGarden(gardenFromScene(result.scene))
+    else openWork(result.recipe,true)
+  })
 }
 window.addEventListener('hashchange',restoreHash)
-if(readHash())queueMicrotask(restoreHash)
+if(location.hash)queueMicrotask(restoreHash)
 useStudio.subscribe((s,last)=>{
   if(s.r!==last.r) {
     persist('draft',encodeRecipe(s.r))
     if(readHash())writeHash(s.r)
   }
-  if(s.plants!==last.plants)persist('garden',gardenFile({plants:s.plants,time:s.r.daynight.time,lamp:s.r.daynight.lamp}))
+  if(s.plants!==last.plants||s.gardenLight!==last.gardenLight)
+    persist('garden',gardenFile({plants:s.plants,...s.gardenLight}))
 })
 
 export function collect(r:RecipeV1) {
@@ -112,19 +131,23 @@ export function redo(){
   if(future.length)edit({strokes:[...r.strokes,future[0]]},{future:future.slice(1)})
 }
 
+function firstLight(){
+  const {plants,r,garden,gardenLight}=state()
+  return plants.length||garden?gardenLight:{time:r.daynight.time,lamp:r.daynight.lamp}
+}
 export function addPlant(x?:number,y?:number) {
   const {r,plants,natural}=state()
   if(plants.length>=capacity)throw Error('庭院已满，请先移走一株')
   const next=plant(r,plants.length,natural,x,y)
   collect(r)
-  set({plants:[...plants,next],selected:plants.length,garden:true,placing:false})
+  set({gardenLight:firstLight(),plants:[...plants,next],selected:plants.length,garden:true,placing:false})
   toast.success('已种入庭院',{id:'plant'})
 }
 export function fillBed() {
   const {r,natural,plants}=state()
   if(plants.length&&!window.confirm('铺满会替换当前庭院的摆放，作品集仍会保留。继续吗？'))return
   collect(r)
-  set({plants:bed(r,natural),garden:true,selected:0,placing:false})
+  set({gardenLight:firstLight(),plants:bed(r,natural),garden:true,selected:0,placing:false})
 }
 export function removePlant(){
   const {plants,selected}=state()

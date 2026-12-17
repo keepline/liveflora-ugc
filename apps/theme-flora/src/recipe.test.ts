@@ -31,11 +31,17 @@ describe('花间集 LF1',()=>{
     expect(restored.plants.map(appearance)).toEqual(plants.map(appearance))
     expect(new Set(plants.map(appearance)).size).toBe(20)
     expect(bed(a,false).every(p=>appearance(p)===null)).toBe(true)
-    expect(()=>readGarden(file.replace('LF1.','LF0.'))).toThrow()
+    expect(file).toMatch(/^LS1\./)
+    expect(()=>readGarden(file+'!')).toThrow()
     expect(()=>checked({...a,theme:'coral'})).toThrow()
     expect(()=>checked({...a,species:'cluster'})).toThrow()
     expect(()=>checked({...a,physics:{}})).toThrow()
-    expect(()=>readGarden(JSON.stringify({...JSON.parse(file),time:19}))).toThrow()
+    const doc={version:'flora-garden-1',time:.751,lamp:.343,
+      plants:[null,0].map(instance=>({x:.45,y:.68,instance,code:encodeRecipe(a)}))}
+    const old=readGarden(JSON.stringify(doc))
+    expect(old.plants.map(p=>p.instance)).toEqual([null,0])
+    expect(readGarden('https://example.org/flowers/#s='+gardenFile(old))).toEqual(old)
+    expect(()=>readGarden(JSON.stringify({...doc,time:19}))).toThrow()
   })
   it('Remix、杂交不改亲本，双亲、花型与变异表可重放',()=>{
     const copy=remix(a,{},'青鸟')

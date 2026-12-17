@@ -75,3 +75,11 @@ $ git diff --stat core-v1
 ```
 
 [Git 记录](../apps/theme-coral/artifacts/git.txt) 同时保留 git status -sb -uall 与对新增文件逐个执行 git diff --no-index --stat 的结果，后者退出 1 表示新增差异。检查覆盖 apps/theme-coral/、docs/STATUS_theme2.md、docs/CORE_REQUESTS_theme2.md，未见其他修改。
+
+## Phase 2 接入 · 2026-12-17
+
+- 创作台新增海葵 `anemone`。[拓扑](../apps/theme-coral/src/genes.ts) 从 topology 子流生成内外两圈触手，程序化绘制足盘、柱体、触手、口盘及荧光斑点。Pixi 网格按水流和弹簧状态摆动，复用现有点染、昼夜、变体、Remix、同类杂交、图鉴和单株 LF1。
+- 在「共创礁盘」点「添加海草」，可用画布或列表选中、拖动，调整高度、4–16 片叶、弯曲和五色，再用垃圾桶移除。海草以 `seagrass` 作为礁盘专用配方，与生物共享 24 项容量，不进入单体编辑器或杂交列表。海草的颜色与形态存入字典，坐标、尺寸、salt 和顺序存入实例。
+- [礁盘](../apps/theme-coral/src/reef.ts) 导出 LS1 reef，支持场景链接与文本。读入时校验时间、品类、参数、变体种子。旧 `reef-1` 清单和 `~` 连接的 LF1 保留只读兼容。音效改用 AudioEngine 的总线低通和连续棕噪声，随昼夜调整。场景不生成多码卡片。
+- [全量检查](STATUS_core.md#phase-2-集成与发布) 均退出 0。单测新增海葵 50 个种子、六笔与 LF1 链接往返，同类杂交、海草参数、字典去重、种子 0 与 0xffffffff、非法海草及旧口令。Playwright 实际点染、切换昼夜、收藏、Remix、杂交并种入海葵，添加两丛海草，编辑及拖动后删除、导入、刷新和新上下文重开。三项礁盘重导出口令一致，旧口令粘贴和旧缓存也已验证。
+- 本轮 Chrome 真实 Web Audio 输出只有一个目标连接，两层低通读数为 1790 / 1360 Hz，波形绝对峰值约 0.03272，静音后为 0。证据在 `.local/phase2/pages.json` 及 `screenshots/` 下的 `coral-pages.png`、`coral-share.png`、`coral-anemone.png`、`coral-anemone-seagrass.png`。图中海葵和杂交种子来自实际操作，复跑时可能变化。

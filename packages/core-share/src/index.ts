@@ -1,7 +1,7 @@
 import { deflateSync, inflateSync } from 'fflate'
 import { MAX_BINARY, packRecipe, unpackRecipe } from '@liveflora/core-recipe'
 import type { RecipeV1 } from '@liveflora/core-recipe'
-import { base64url, fromBase64url } from './encoding.ts'
+import { base64url, fromBase64url, shareDirectory } from './encoding.ts'
 import { decodeScene, MAX_SCENE_CODE } from './scene.ts'
 import type { SceneV1 } from './scene.ts'
 export * from './scene.ts'
@@ -35,8 +35,8 @@ export function readHash(hash = location.hash): string | null {
   return new URLSearchParams(hash.slice(hash.indexOf('#') + 1)).get('r')
 }
 
-export function shareLink(recipe:RecipeV1, origin = location.origin): string {
-  const link = new URL('/' + recipe.theme + '/', origin)
+export function shareLink(recipe:RecipeV1, origin?:string): string {
+  const link = shareDirectory(recipe.theme,origin)
   link.hash = 'r=' + encodeRecipe(recipe)
   if (utf8.encode(link.href).length > MAX_QR_BYTES) throw new Error('链接太长，请缩短域名或精简配方')
   return link.href

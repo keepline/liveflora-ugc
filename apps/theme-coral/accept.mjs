@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert'
 import { cpus, hostname, platform, arch } from 'node:os'
 import { writeFile, mkdir } from 'node:fs/promises'
 import { launch, measure, trackErrors } from '../../tools/visual-check/common.mjs'
-import { decodeRecipe, shareLink } from '@liveflora/core-share'
+import { decodeRecipe } from '@liveflora/core-share'
 import { recipeId } from '@liveflora/core-recipe'
 import { parseReef } from './src/reef.ts'
 
@@ -160,7 +160,7 @@ try{
   await press('换一组')
   await importText(code)
   assert.equal((await info()).id,original.id)
-  const url=shareLink(result.recipe,base)
+  const url=base+'#r='+code
   await start(url)
   await page.reload()
   await page.waitForSelector('main canvas[data-frames]')

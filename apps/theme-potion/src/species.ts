@@ -1,6 +1,6 @@
 import {canonical, cross, recipeId, type RecipeV1, type HybridRules} from '@liveflora/core-recipe'
 import {createRng, hashToString, type Rng} from '@liveflora/core-rng'
-import {decodeRecipe, encodeRecipe} from '@liveflora/core-share'
+import {decodeAny, decodeRecipe, encodeRecipe, encodeScene, type SceneV1} from '@liveflora/core-share'
 
 export const drops = [
   ['蔷薇','#EB7488','绽放小花'], ['琥珀','#F6B444','点亮星纹'], ['新芽','#5ABC83','长出新叶'],
@@ -87,12 +87,33 @@ export function rarity(r:RecipeV1){
 }
 export type Entry={recipe:RecipeV1;note:string;origin:'自创'|'领养'|'Remix'|'杂交'}
 export type Collection='图鉴'|'温室'
-// TODO(core-share): replace this collection envelope when there is a multi-recipe API.
-export function collection(kind:Collection,entries:Entry[],time=.5){
-  return JSON.stringify({version:'灵芽1',kind,time:kind==='温室'?time:undefined,
-    items:entries.map(e=>({code:encodeRecipe(e.recipe),note:e.note}))})
+export function collectionScene(kind:Collection,entries:Entry[],time=.5):SceneV1 {
+  return {v:1,theme:'potion',kind:kind==='温室'?'greenhouse':'library',time:kind==='温室'?time:undefined,
+    recipes:entries.map(e=>e.recipe),
+    instances:entries.map(({note},recipe)=>({recipe,x:0,y:0,size:1,note}))}
+}
+export const collection=(kind:Collection,entries:Entry[],time=.5)=>encodeScene(collectionScene(kind,entries,time))
+function checkUnique(entries:Entry[]){
+  if(new Set(entries.map(e=>recipeId(e.recipe))).size!==entries.length)throw new Error('集合有重复物种')
+}
+export function collectionFromScene(scene:SceneV1):{kind:Collection;entries:Entry[];time:number}{
+  if(scene.kind!=='library'&&scene.kind!=='greenhouse')throw new Error('请选择图鉴或温室口令')
+  if(scene.kind==='greenhouse'&&scene.time===undefined)throw new Error('温室时刻无效')
+  const recipes=scene.recipes.map(validate)
+  const entries=scene.instances.map(({recipe,note})=>({
+    recipe:recipes[recipe],note:note??recipes[recipe].lineage.note??'',origin:'领养' as const
+  }))
+  checkUnique(entries)
+  return {kind:scene.kind==='library'?'图鉴':'温室',entries,time:scene.time??.5}
 }
 export function readCollection(text:string):{kind:Collection;entries:Entry[];time:number}{
+  if(!text.trimStart().startsWith('{')){
+    const result=decodeAny(text)
+    if(!result.ok)throw new Error(result.error)
+    if(result.type!=='scene')throw new Error('请使用集合口令')
+    return collectionFromScene(result.scene)
+  }
+  // Read the original 灵芽1 JSON envelope, validating every LF1 before merging.
   if(text.length>600000)throw new Error('集合过大')
   const data=JSON.parse(text)
   if(data?.version!=='灵芽1'||!['图鉴','温室'].includes(data.kind)||!Array.isArray(data.items)
@@ -102,6 +123,6 @@ export function readCollection(text:string):{kind:Collection;entries:Entry[];tim
     if(typeof item?.code!=='string'||typeof item.note!=='string'||item.note.length>100)throw new Error('图鉴条目无效')
     return {recipe:readRecipe(item.code),note:item.note,origin:'领养' as const}
   })
-  if(new Set(entries.map(e=>recipeId(e.recipe))).size!==entries.length)throw new Error('集合有重复物种')
+  checkUnique(entries)
   return {kind:data.kind,entries,time:data.time??.5}
 }
