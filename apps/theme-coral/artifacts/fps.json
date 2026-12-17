@@ -1,0 +1,31 @@
+{
+  "fps": 165,
+  "frames": 1651,
+  "seconds": 10.004,
+  "source": "Pixi ticker",
+  "backend": "webgl",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "resolution": [
+    1107,
+    826
+  ],
+  "dpr": 1,
+  "system": [
+    "Rayu-Working",
+    "win32",
+    "x64",
+    "Intel(R) Core(TM) Ultra 7 270K Plus"
+  ],
+  "browser": "159.0.8154.60",
+  "instances": 20,
+  "variantSalts": 20,
+  "sharedArtworks": 1,
+  "species": "jelly",
+  "targetFps": 50,
+  "meetsTarget": true
+}

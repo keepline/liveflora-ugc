@@ -1,0 +1,128 @@
+{
+  "timestamp": "2026-12-17T07:25:13.867Z",
+  "browser": "159.0.8154.60",
+  "system": [
+    "Rayu-Working",
+    "win32",
+    "x64",
+    "Intel(R) Core(TM) Ultra 7 270K Plus"
+  ],
+  "errors": [],
+  "warnings": [],
+  "screens": [
+    "01-editor.png",
+    "02-pigment.png",
+    "03-day.png",
+    "04-dusk.png",
+    "05-night.png",
+    "06-reef.png",
+    "07-share.png",
+    "08-remix.png",
+    "09-hybrid.png",
+    "10-library.png",
+    "11-coral.png",
+    "12-collaboration.png",
+    "13-mobile.png",
+    "14-drawer.png",
+    "15-webgpu.png"
+  ],
+  "checks": [
+    "换一组、署名、双笔点染、Web Audio 输出非零、撤销与重做",
+    "高级参数、循环和手动晨昏",
+    "20 个水母自然变体、10 秒 Pixi 采样、礁盘导出",
+    "下载分享卡、坏码拒绝、图片识别、口令粘贴、全新上下文链接重载同 ID 同结构",
+    "Remix 来源、双亲 ID、署名和本地图鉴",
+    "礁盘原样往返、拖动、第二作者种入珊瑚和刷新持久化",
+    "Chrome 移动模拟视口 390×844 DPR 2 触摸点染与 Vaul",
+    "WebGPU 双着色器和拓扑"
+  ],
+  "renderer": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      1440,
+      900
+    ],
+    "resolution": [
+      1107,
+      826
+    ],
+    "dpr": 1
+  },
+  "peak": 0.09005360305309296,
+  "performance": {
+    "fps": 165,
+    "frames": 1651,
+    "seconds": 10.004,
+    "source": "Pixi ticker",
+    "backend": "webgl",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "context": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      1440,
+      900
+    ],
+    "resolution": [
+      1107,
+      826
+    ],
+    "dpr": 1,
+    "system": [
+      "Rayu-Working",
+      "win32",
+      "x64",
+      "Intel(R) Core(TM) Ultra 7 270K Plus"
+    ],
+    "browser": "159.0.8154.60",
+    "instances": 20,
+    "variantSalts": 20,
+    "sharedArtworks": 1,
+    "species": "jelly",
+    "targetFps": 50,
+    "meetsTarget": true
+  },
+  "reefChars": 613,
+  "roundTrip": {
+    "id": "1n9t6nl",
+    "reloaded": "1n9t6nl",
+    "topology": "0jzfgu6",
+    "strokes": "2",
+    "chars": 320
+  },
+  "lineage": {
+    "parents": [
+      "0enuzzo",
+      "1n9t6nl"
+    ],
+    "author": "潜水员",
+    "name": "双星水母",
+    "credits": [
+      {
+        "id": "1n9t6nl",
+        "author": "星河",
+        "role": "original"
+      },
+      {
+        "id": "0enuzzo",
+        "author": "潜水员",
+        "role": "remix"
+      },
+      {
+        "id": "0enuzzo",
+        "author": "潜水员",
+        "role": "parent"
+      },
+      {
+        "id": "1n9t6nl",
+        "author": "星河",
+        "role": "parent"
+      }
+    ]
+  },
+  "authors": [
+    "星河",
+    "潜水员"
+  ],
+  "gpuBackend": "webgpu",
+  "passed": true
+}

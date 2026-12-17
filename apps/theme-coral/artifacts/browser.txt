@@ -1,0 +1,35 @@
+node apps/theme-coral/accept.mjs
+PASS 换一组、署名、双笔点染、Web Audio 输出非零、撤销与重做
+PASS 高级参数、循环和手动晨昏
+{
+  fps: 165,
+  frames: 1651,
+  seconds: 10.004,
+  source: 'Pixi ticker',
+  backend: 'webgl',
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  context: 'WebGL 2.0 (OpenGL ES 3.0 Chromium)',
+  viewport: [ 1440, 900 ],
+  resolution: [ 1107, 826 ],
+  dpr: 1,
+  system: [
+    'Rayu-Working',
+    'win32',
+    'x64',
+    'Intel(R) Core(TM) Ultra 7 270K Plus'
+  ],
+  browser: '159.0.8154.60',
+  instances: 20,
+  variantSalts: 20,
+  sharedArtworks: 1,
+  species: 'jelly',
+  targetFps: 50,
+  meetsTarget: true
+}
+PASS 20 个水母自然变体、10 秒 Pixi 采样、礁盘导出
+PASS 下载分享卡、坏码拒绝、图片识别、口令粘贴、全新上下文链接重载同 ID 同结构
+PASS Remix 来源、双亲 ID、署名和本地图鉴
+PASS 礁盘原样往返、拖动、第二作者种入珊瑚和刷新持久化
+PASS Chrome 移动模拟视口 390×844 DPR 2 触摸点染与 Vaul
+PASS WebGPU 双着色器和拓扑
+exit=0

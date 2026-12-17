@@ -1,0 +1,105 @@
+git rev-parse --short HEAD
+764dff4
+exit=0
+git describe --tags --exact-match
+core-v1
+exit=0
+git diff --stat core-v1..HEAD
+exit=0
+git diff --stat core-v1
+ apps/theme-coral/index.html   |   2 +-
+ apps/theme-coral/src/main.tsx | 281 +++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 280 insertions(+), 3 deletions(-)
+exit=0
+git add -- apps/theme-coral docs/STATUS_theme2.md docs/CORE_REQUESTS_theme2.md
+fatal: Unable to create 'D:/AI/liveflora-ugc/.git/worktrees/coral/index.lock': Permission denied
+exit=128
+git status -sb -uall
+## theme/coral
+ M apps/theme-coral/index.html
+ M apps/theme-coral/src/main.tsx
+?? apps/theme-coral/accept.mjs
+?? apps/theme-coral/artifacts/01-editor.png
+?? apps/theme-coral/artifacts/02-pigment.png
+?? apps/theme-coral/artifacts/03-day.png
+?? apps/theme-coral/artifacts/04-dusk.png
+?? apps/theme-coral/artifacts/05-night.png
+?? apps/theme-coral/artifacts/06-reef.png
+?? apps/theme-coral/artifacts/07-share.png
+?? apps/theme-coral/artifacts/08-remix.png
+?? apps/theme-coral/artifacts/09-hybrid.png
+?? apps/theme-coral/artifacts/10-library.png
+?? apps/theme-coral/artifacts/11-coral.png
+?? apps/theme-coral/artifacts/12-collaboration.png
+?? apps/theme-coral/artifacts/13-mobile.png
+?? apps/theme-coral/artifacts/14-drawer.png
+?? apps/theme-coral/artifacts/15-webgpu.png
+?? apps/theme-coral/artifacts/acceptance.json
+?? apps/theme-coral/artifacts/browser.txt
+?? apps/theme-coral/artifacts/build.txt
+?? apps/theme-coral/artifacts/checks.txt
+?? apps/theme-coral/artifacts/fps.json
+?? apps/theme-coral/artifacts/git.txt
+?? apps/theme-coral/artifacts/share-card.png
+?? apps/theme-coral/artifacts/size.json
+?? apps/theme-coral/artifacts/sizes.txt
+?? apps/theme-coral/artifacts/tests.txt
+?? apps/theme-coral/artifacts/typecheck.txt
+?? apps/theme-coral/size.mjs
+?? apps/theme-coral/src/creature.ts
+?? apps/theme-coral/src/genes.test.ts
+?? apps/theme-coral/src/genes.ts
+?? apps/theme-coral/src/illustrate.ts
+?? apps/theme-coral/src/lagoon.ts
+?? apps/theme-coral/src/light.ts
+?? apps/theme-coral/src/reef.ts
+?? apps/theme-coral/src/seabed.ts
+?? apps/theme-coral/src/sound.ts
+?? apps/theme-coral/src/store.ts
+?? apps/theme-coral/src/studio.css
+?? apps/theme-coral/verify.ps1
+?? docs/CORE_REQUESTS_theme2.md
+?? docs/STATUS_theme2.md
+exit=0
+Untracked files, excluding this log. git diff --no-index --stat -- /dev/null <file> (exit 1 means different).
+ /dev/null => apps/theme-coral/accept.mjs | 243 +++++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/artifacts/01-editor.png | Bin 0 -> 1396158 bytes
+ .../null => apps/theme-coral/artifacts/02-pigment.png | Bin 0 -> 1404446 bytes
+ /dev/null => apps/theme-coral/artifacts/03-day.png | Bin 0 -> 1359995 bytes
+ /dev/null => apps/theme-coral/artifacts/04-dusk.png | Bin 0 -> 1401931 bytes
+ /dev/null => apps/theme-coral/artifacts/05-night.png | Bin 0 -> 1401392 bytes
+ /dev/null => apps/theme-coral/artifacts/06-reef.png | Bin 0 -> 1516498 bytes
+ /dev/null => apps/theme-coral/artifacts/07-share.png | Bin 0 -> 254263 bytes
+ /dev/null => apps/theme-coral/artifacts/08-remix.png | Bin 0 -> 1409859 bytes
+ /dev/null => apps/theme-coral/artifacts/09-hybrid.png | Bin 0 -> 1419172 bytes
+ /dev/null => apps/theme-coral/artifacts/10-library.png | Bin 0 -> 270196 bytes
+ /dev/null => apps/theme-coral/artifacts/11-coral.png | Bin 0 -> 1423311 bytes
+ .../theme-coral/artifacts/12-collaboration.png        | Bin 0 -> 1522983 bytes
+ /dev/null => apps/theme-coral/artifacts/13-mobile.png | Bin 0 -> 1348086 bytes
+ /dev/null => apps/theme-coral/artifacts/14-drawer.png | Bin 0 -> 337789 bytes
+ /dev/null => apps/theme-coral/artifacts/15-webgpu.png | Bin 0 -> 1397036 bytes
+ .../theme-coral/artifacts/acceptance.json          | 128 +++++++++++++++++++++
+ .../null => apps/theme-coral/artifacts/browser.txt | 35 ++++++++++++++++++++++
+ /dev/null => apps/theme-coral/artifacts/build.txt | 882 ++++++++++++++++++++++
+ /dev/null => apps/theme-coral/artifacts/checks.txt | 7 +++++++
+ /dev/null => apps/theme-coral/artifacts/fps.json | 31 ++++++++++++++++++++++++
+ .../null => apps/theme-coral/artifacts/share-card.png | Bin 0 -> 2552672 bytes
+ /dev/null => apps/theme-coral/artifacts/size.json | 136 ++++++++++++++++++++++
+ /dev/null => apps/theme-coral/artifacts/sizes.txt | 9 +++++++++
+ /dev/null => apps/theme-coral/artifacts/tests.txt | 11 +++++++++++
+ /dev/null => apps/theme-coral/artifacts/typecheck.txt | 3 +++
+ /dev/null => apps/theme-coral/size.mjs | 42 ++++++++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/creature.ts | 159 ++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/genes.test.ts | 62 +++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/genes.ts | 98 ++++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/illustrate.ts | 249 ++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/lagoon.ts | 180 ++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/light.ts | 76 ++++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/reef.ts | 62 +++++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/seabed.ts | 71 +++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/sound.ts | 49 ++++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/store.ts | 134 +++++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/src/studio.css | 187 +++++++++++++++++++++++++++
+ /dev/null => apps/theme-coral/verify.ps1 | 39 ++++++++++++++++++++++++++++++++
+ /dev/null => docs/CORE_REQUESTS_theme2.md | 4 ++++
+ /dev/null => docs/STATUS_theme2.md | 77 ++++++++++++++++++++++++++++++++++++++
