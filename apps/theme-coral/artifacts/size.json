@@ -1,0 +1,136 @@
+{
+  "build": {
+    "entryJsGzip": 232463,
+    "allJsGzip": 425153,
+    "totalGzip": 432448
+  },
+  "recipes": [
+    {
+      "kind": "jelly",
+      "seed": 24816,
+      "topology": "0yuimbg",
+      "strokes": 6,
+      "jsonBytes": 1330,
+      "packedBytes": 263,
+      "codeChars": 348,
+      "linkBytes": 379,
+      "repeated20ReefChars": 641
+    },
+    {
+      "kind": "branch",
+      "seed": 24816,
+      "topology": "195otho",
+      "strokes": 6,
+      "jsonBytes": 1331,
+      "packedBytes": 264,
+      "codeChars": 349,
+      "linkBytes": 380,
+      "repeated20ReefChars": 642
+    }
+  ],
+  "gzipLevel": 9,
+  "files": [
+    {
+      "file": "index.html",
+      "bytes": 491,
+      "gzip": 348,
+      "initial": false
+    },
+    {
+      "file": "assets/browser-cOPuP4TT.js",
+      "bytes": 23346,
+      "gzip": 8733,
+      "initial": false
+    },
+    {
+      "file": "assets/browserAll-DIbFP6qX.js",
+      "bytes": 43509,
+      "gzip": 11168,
+      "initial": false
+    },
+    {
+      "file": "assets/CanvasPool-Ce5Isx84.js",
+      "bytes": 1848,
+      "gzip": 815,
+      "initial": false
+    },
+    {
+      "file": "assets/CanvasRenderer-5hftl57k.js",
+      "bytes": 89210,
+      "gzip": 27758,
+      "initial": false
+    },
+    {
+      "file": "assets/canvasUtils-DtPpfOZw.js",
+      "bytes": 5861,
+      "gzip": 1938,
+      "initial": false
+    },
+    {
+      "file": "assets/getTexelRangeRects-Bqd2Ss9z.js",
+      "bytes": 11358,
+      "gzip": 2955,
+      "initial": false
+    },
+    {
+      "file": "assets/getTextureBatchBindGroup-DJ6Hcg_O.js",
+      "bytes": 339,
+      "gzip": 266,
+      "initial": false
+    },
+    {
+      "file": "assets/index-CHjR0p8i.js",
+      "bytes": 738318,
+      "gzip": 232463,
+      "initial": true
+    },
+    {
+      "file": "assets/index-cnJtuCHd.css",
+      "bytes": 25355,
+      "gzip": 6947,
+      "initial": false
+    },
+    {
+      "file": "assets/init-DZb5py3p.js",
+      "bytes": 15775,
+      "gzip": 4870,
+      "initial": false
+    },
+    {
+      "file": "assets/jsQR-Baw5JG6C.js",
+      "bytes": 129924,
+      "gzip": 46335,
+      "initial": false
+    },
+    {
+      "file": "assets/RenderTargetSystem-DLvsH32n.js",
+      "bytes": 73129,
+      "gzip": 20163,
+      "initial": false
+    },
+    {
+      "file": "assets/tweakpane-BCGyHVzU.js",
+      "bytes": 147674,
+      "gzip": 29828,
+      "initial": false
+    },
+    {
+      "file": "assets/WebGLRenderer-CMXHBx7J.js",
+      "bytes": 75902,
+      "gzip": 20627,
+      "initial": false
+    },
+    {
+      "file": "assets/WebGPURenderer-Bb5gJ4S2.js",
+      "bytes": 60684,
+      "gzip": 17171,
+      "initial": false
+    },
+    {
+      "file": "assets/webworkerAll-Bcy0ctQx.js",
+      "bytes": 55,
+      "gzip": 63,
+      "initial": false
+    }
+  ]
+}

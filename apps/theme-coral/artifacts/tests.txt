@@ -1,0 +1,11 @@
+node_modules/.bin/vitest.cmd run apps/theme-coral
+
+ RUN  v5.1.2 D:/AI/liveflora-ugc-wt/coral
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:25:11
+   Duration  732ms (tests 83%, import 13%, transform 4%, worker 1%)
+
+exit=0

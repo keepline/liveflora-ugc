@@ -1,0 +1,7 @@
+2026-12-17T15:25:08.9557868+08:00   node v24.12.0
+pnpm unavailable on PATH. Running installed workspace binaries in apps/theme-coral.
+../../node_modules/.bin/vite.cmd build   exit=0
+../../node_modules/.bin/tsc.cmd -p tsconfig.json   exit=0
+node_modules/.bin/vitest.cmd run apps/theme-coral   exit=0
+node apps/theme-coral/size.mjs   exit=0
+node apps/theme-coral/accept.mjs   exit=0
