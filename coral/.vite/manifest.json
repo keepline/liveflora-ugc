@@ -1,0 +1,146 @@
+{
+  "../../node_modules/.pnpm/jsqr@1.4.0/node_modules/jsqr/dist/jsQR.js": {
+    "file": "assets/jsQR-DgwmbZN1.js",
+    "name": "jsQR",
+    "src": "../../node_modules/.pnpm/jsqr@1.4.0/node_modules/jsqr/dist/jsQR.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/environment-browser/browserAll.mjs": {
+    "file": "assets/browserAll-35yWgvFS.js",
+    "name": "browserAll",
+    "src": "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/environment-browser/browserAll.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_init-CHuY4yvT.js"
+    ]
+  },
+  "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/environment-webworker/webworkerAll.mjs": {
+    "file": "assets/webworkerAll-CtHnQlMb.js",
+    "name": "webworkerAll",
+    "src": "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/environment-webworker/webworkerAll.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_init-CHuY4yvT.js"
+    ]
+  },
+  "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/canvas/CanvasRenderer.mjs": {
+    "file": "assets/CanvasRenderer-Cd63PvhN.js",
+    "name": "CanvasRenderer",
+    "src": "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/canvas/CanvasRenderer.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_RenderTargetSystem-DVlSP-zZ.js",
+      "_canvasUtils-DPgDWJXh.js",
+      "_getTextureBatchBindGroup-iMxxLMPN.js"
+    ]
+  },
+  "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/gl/WebGLRenderer.mjs": {
+    "file": "assets/WebGLRenderer-CrRwRmm7.js",
+    "name": "WebGLRenderer",
+    "src": "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/gl/WebGLRenderer.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_RenderTargetSystem-DVlSP-zZ.js",
+      "_getTexelRangeRects-CCUnq6q2.js"
+    ]
+  },
+  "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/gpu/WebGPURenderer.mjs": {
+    "file": "assets/WebGPURenderer-BMabrJXn.js",
+    "name": "WebGPURenderer",
+    "src": "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/gpu/WebGPURenderer.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_RenderTargetSystem-DVlSP-zZ.js",
+      "_getTexelRangeRects-CCUnq6q2.js",
+      "_getTextureBatchBindGroup-iMxxLMPN.js",
+      "_CanvasPool-DvicHqHh.js"
+    ]
+  },
+  "../../node_modules/.pnpm/qrcode@1.5.4/node_modules/qrcode/lib/browser.js": {
+    "file": "assets/browser-CYHjpYnK.js",
+    "name": "browser",
+    "src": "../../node_modules/.pnpm/qrcode@1.5.4/node_modules/qrcode/lib/browser.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "../../node_modules/.pnpm/tweakpane@4.0.5/node_modules/tweakpane/dist/tweakpane.js": {
+    "file": "assets/tweakpane-BCGyHVzU.js",
+    "name": "tweakpane",
+    "src": "../../node_modules/.pnpm/tweakpane@4.0.5/node_modules/tweakpane/dist/tweakpane.js",
+    "isDynamicEntry": true
+  },
+  "_CanvasPool-DvicHqHh.js": {
+    "file": "assets/CanvasPool-DvicHqHh.js",
+    "name": "CanvasPool",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_RenderTargetSystem-DVlSP-zZ.js": {
+    "file": "assets/RenderTargetSystem-DVlSP-zZ.js",
+    "name": "RenderTargetSystem",
+    "imports": [
+      "index.html",
+      "_CanvasPool-DvicHqHh.js"
+    ]
+  },
+  "_canvasUtils-DPgDWJXh.js": {
+    "file": "assets/canvasUtils-DPgDWJXh.js",
+    "name": "canvasUtils",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_getTexelRangeRects-CCUnq6q2.js": {
+    "file": "assets/getTexelRangeRects-CCUnq6q2.js",
+    "name": "getTexelRangeRects",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_getTextureBatchBindGroup-iMxxLMPN.js": {
+    "file": "assets/getTextureBatchBindGroup-iMxxLMPN.js",
+    "name": "getTextureBatchBindGroup",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_init-CHuY4yvT.js": {
+    "file": "assets/init-CHuY4yvT.js",
+    "name": "init",
+    "imports": [
+      "index.html",
+      "_canvasUtils-DPgDWJXh.js",
+      "_CanvasPool-DvicHqHh.js"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-of4a0xL6.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "../../node_modules/.pnpm/tweakpane@4.0.5/node_modules/tweakpane/dist/tweakpane.js",
+      "../../node_modules/.pnpm/qrcode@1.5.4/node_modules/qrcode/lib/browser.js",
+      "../../node_modules/.pnpm/jsqr@1.4.0/node_modules/jsqr/dist/jsQR.js",
+      "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/environment-browser/browserAll.mjs",
+      "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/environment-webworker/webworkerAll.mjs",
+      "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/gpu/WebGPURenderer.mjs",
+      "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/gl/WebGLRenderer.mjs",
+      "../../node_modules/.pnpm/pixi.js@8.23.0/node_modules/pixi.js/lib/rendering/renderers/canvas/CanvasRenderer.mjs"
+    ],
+    "css": [
+      "assets/index-BTwOKXa9.css"
+    ]
+  }
+}
