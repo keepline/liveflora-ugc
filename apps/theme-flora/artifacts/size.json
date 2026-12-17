@@ -1,0 +1,107 @@
+{
+  "size": {
+    "entryJsGzip": 260750,
+    "allJsGzip": 425544,
+    "totalGzip": 432914
+  },
+  "recipes": [
+    {
+      "kind": "hydrangea",
+      "seed": 3721,
+      "strokes": 6,
+      "jsonBytes": 1378,
+      "packedBytes": 273,
+      "codeChars": 369
+    },
+    {
+      "kind": "lotus",
+      "seed": 3721,
+      "strokes": 6,
+      "jsonBytes": 1373,
+      "packedBytes": 269,
+      "codeChars": 371
+    }
+  ],
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 488,
+      "gzip": 344
+    },
+    {
+      "name": "assets/browser-B6AKmo3I.js",
+      "bytes": 23346,
+      "gzip": 8735
+    },
+    {
+      "name": "assets/browserAll-CjNoQs7Q.js",
+      "bytes": 43511,
+      "gzip": 11168
+    },
+    {
+      "name": "assets/CanvasPool-DeBwjlPd.js",
+      "bytes": 1850,
+      "gzip": 813
+    },
+    {
+      "name": "assets/CanvasRenderer-DNqjKcRY.js",
+      "bytes": 17480,
+      "gzip": 5716
+    },
+    {
+      "name": "assets/canvasUtils-CY_-0YVF.js",
+      "bytes": 5862,
+      "gzip": 1932
+    },
+    {
+      "name": "assets/getTexelRangeRects-KM0yIhMr.js",
+      "bytes": 11359,
+      "gzip": 2961
+    },
+    {
+      "name": "assets/index-CPKvkfUd.css",
+      "bytes": 25155,
+      "gzip": 7026
+    },
+    {
+      "name": "assets/index-HTHfRDJg.js",
+      "bytes": 828712,
+      "gzip": 260750
+    },
+    {
+      "name": "assets/init-39Lot5NQ.js",
+      "bytes": 15778,
+      "gzip": 4851
+    },
+    {
+      "name": "assets/jsQR-fGk4gyYd.js",
+      "bytes": 129924,
+      "gzip": 46338
+    },
+    {
+      "name": "assets/RenderTargetSystem-wLKEbKgG.js",
+      "bytes": 54044,
+      "gzip": 14708
+    },
+    {
+      "name": "assets/tweakpane-BCGyHVzU.js",
+      "bytes": 147674,
+      "gzip": 29828
+    },
+    {
+      "name": "assets/WebGLRenderer-WtYvgd2C.js",
+      "bytes": 75905,
+      "gzip": 20557
+    },
+    {
+      "name": "assets/WebGPURenderer-D1ekTQGZ.js",
+      "bytes": 60641,
+      "gzip": 17124
+    },
+    {
+      "name": "assets/webworkerAll-CalAsBNz.js",
+      "bytes": 55,
+      "gzip": 63
+    }
+  ]
+}

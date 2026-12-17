@@ -1,0 +1,11 @@
+﻿> pnpm exec vitest run apps/theme-flora
+
+ RUN  v5.1.2 D:/AI/liveflora-ugc-wt/flora
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:42:51
+   Duration  550ms (tests 62%, import 22%, transform 15%, worker 1%)
+
+exit=0
