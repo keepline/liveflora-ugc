@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-17T06:39:44.515Z",
+  "browser": "159.0.8154.60",
+  "shells": [
+    "flora",
+    "coral",
+    "potion"
+  ],
+  "errors": [],
+  "webgl": {
+    "fps": 165.1,
+    "frames": 298,
+    "seconds": 1.805,
+    "source": "Pixi ticker",
+    "backend": "webgl",
+    "motion": 7411,
+    "dayMean": 219.43,
+    "nightMean": 69.78,
+    "greenAtTap": [
+      242,
+      131
+    ],
+    "audioPeak": 0.1604194939136505
+  },
+  "programs": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "adapter": "nvidia",
+    "results": [
+      {
+        "pass": "diffusion",
+        "glChangedChannels": 496,
+        "wgsl": "pipeline compiled"
+      },
+      {
+        "pass": "bleed",
+        "glChangedChannels": 1066,
+        "wgsl": "pipeline compiled"
+      },
+      {
+        "pass": "paper",
+        "glChangedChannels": 734,
+        "wgsl": "pipeline compiled"
+      },
+      {
+        "pass": "edge",
+        "glChangedChannels": 180,
+        "wgsl": "pipeline compiled"
+      },
+      {
+        "pass": "grade",
+        "glChangedChannels": 768,
+        "wgsl": "pipeline compiled"
+      }
+    ]
+  },
+  "flow": {
+    "original": "1bukz6v",
+    "codeLength": 249,
+    "qr": true,
+    "paste": true,
+    "hashReload": true,
+    "badInputHandled": true,
+    "clipboard": true,
+    "advanced": true,
+    "remix": "0yx63o4",
+    "parents": "亲本 0yx63o4 × 1bukz6v",
+    "child": "05ldv6m"
+  },
+  "webgpu": {
+    "fps": 165.3,
+    "frames": 298,
+    "seconds": 1.803,
+    "source": "Pixi ticker",
+    "backend": "webgpu",
+    "motion": 7193,
+    "dayMean": 219.45,
+    "nightMean": 69.77,
+    "greenAtTap": [
+      242,
+      131
+    ],
+    "audioPeak": 0.1604194939136505
+  },
+  "mobile": "390x844 DPR 2, Vaul drawer",
+  "passed": true
+}

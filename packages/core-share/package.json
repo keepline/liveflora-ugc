@@ -1,0 +1,21 @@
+{
+  "name": "@liveflora/core-share",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@liveflora/core-recipe": "workspace:*",
+    "fflate": "0.8.4",
+    "qrcode": "1.5.4",
+    "jsqr": "1.4.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5"
+  }
+}

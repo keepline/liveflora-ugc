@@ -1,0 +1,38 @@
+{
+  "name": "@liveflora/ui-kit",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@liveflora/core-recipe": "workspace:*",
+    "@liveflora/core-share": "workspace:*",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "@radix-ui/react-popover": "^1.1.0",
+    "@radix-ui/react-slider": "^1.0.0",
+    "@radix-ui/react-switch": "^1.0.0",
+    "@radix-ui/react-tabs": "^1.0.0",
+    "@radix-ui/react-toggle": "^1.0.0",
+    "@radix-ui/react-tooltip": "^1.0.0",
+    "lucide-react": "^0.562.0",
+    "motion": "^12.23.0",
+    "react-resizable-panels": "^4.0.0",
+    "sonner": "^2.0.0",
+    "tailwindcss": "4.3.5",
+    "tweakpane": "4.0.5",
+    "@tweakpane/core": "^2.0.5",
+    "vaul": "^1.1.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0"
+  }
+}

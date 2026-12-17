@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.turbo/
+.local/
+.pnpm-store/
+*.tsbuildinfo
+*.log
+*.bundle
+.DS_Store
